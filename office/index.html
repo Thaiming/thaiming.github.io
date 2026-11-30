@@ -73,7 +73,7 @@
   .char:focus-visible .halo{stroke-dasharray:7 6}
   .halo{opacity:0;transition:opacity .25s}
 
-  .bubble{position:absolute;top:6%;max-width:33%;padding:9px 13px;border-radius:16px;
+  .bubble{position:absolute;top:22%;max-width:33%;padding:9px 13px;border-radius:16px;
     background:#FFFDF7;border:1px solid var(--line-strong);box-shadow:0 8px 20px rgba(170,140,100,.16);
     font-size:clamp(10.5px,1.45vw,13.5px);font-weight:700;line-height:1.45;color:#5B4A36;
     line-height:1.4;opacity:0;transform:translateY(6px) scale(.96);transition:opacity .25s, transform .25s;
@@ -201,7 +201,7 @@
             <stop offset="1" stop-color="#FFF7DE" stop-opacity="0"/>
           </linearGradient>
           <linearGradient id="cocoG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#F9E8CA"/><stop offset="1" stop-color="#E1C295"/>
+            <stop offset="0" stop-color="#FDF3DF"/><stop offset="1" stop-color="#EDD5A9"/>
           </linearGradient>
           <linearGradient id="deskG" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#F0D7B0"/><stop offset="1" stop-color="#DDBB8B"/>
@@ -379,35 +379,35 @@
         </g>
 
         <!-- ================= 코코 ================= -->
-        <g class="char" id="cocoChar" role="button" tabindex="0" aria-label="코코에게 인사하기" transform="translate(200,250) scale(.85)">
+        <g class="char" id="cocoChar" role="button" tabindex="0" aria-label="코코에게 인사하기" transform="translate(226,246) scale(.95)">
           <g class="char-inner">
-            <ellipse cx="112" cy="192" rx="76" ry="12" fill="#B99B72" opacity=".16"/>
-            <circle class="halo" cx="112" cy="112" r="96" fill="none" stroke="#E7C48B" stroke-width="3"/>
+            <ellipse cx="100" cy="176" rx="64" ry="10" fill="#B99B72" opacity=".14"/>
+            <circle class="halo" cx="100" cy="96" r="86" fill="none" stroke="#E7C48B" stroke-width="3"/>
             <!-- outline -->
-            <g stroke="#C7A57B" stroke-linecap="round" stroke-linejoin="round" fill="none">
-              <path d="M58 62 H158" stroke-width="52"/>
-              <path d="M158 62 V158" stroke-width="50"/>
-              <path d="M158 116 H66" stroke-width="42"/>
+            <g stroke="#D5B489" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path d="M36 50 H146" stroke-width="40"/>
+              <path d="M146 50 V148" stroke-width="38"/>
+              <path d="M146 102 H64" stroke-width="32"/>
             </g>
-            <!-- body -->
+            <!-- body (ㅋ) -->
             <g stroke="url(#cocoG)" stroke-linecap="round" stroke-linejoin="round" fill="none">
-              <path d="M58 62 H158" stroke-width="42"/>
-              <path d="M158 62 V158" stroke-width="40"/>
-              <path d="M158 116 H66" stroke-width="32"/>
+              <path d="M36 50 H146" stroke-width="32"/>
+              <path d="M146 50 V148" stroke-width="30"/>
+              <path d="M146 102 H64" stroke-width="24"/>
             </g>
-            <!-- hand -->
-            <circle cx="62" cy="116" r="16" fill="url(#cocoG)" stroke="#C7A57B" stroke-width="3.5"/>
-            <!-- feet -->
-            <ellipse cx="144" cy="172" rx="15" ry="9" fill="#EBD3A9" stroke="#C7A57B" stroke-width="3"/>
-            <ellipse cx="174" cy="172" rx="15" ry="9" fill="#EBD3A9" stroke="#C7A57B" stroke-width="3"/>
-            <!-- face -->
-            <ellipse cx="80" cy="66" rx="9" ry="5.5" fill="#F0A9A2" opacity=".5"/>
-            <ellipse cx="148" cy="66" rx="9" ry="5.5" fill="#F0A9A2" opacity=".5"/>
-            <circle cx="98" cy="55" r="6.8" fill="#4A3B2C"/>
-            <circle cx="130" cy="55" r="6.8" fill="#4A3B2C"/>
-            <circle cx="100" cy="52.5" r="2.1" fill="#FFFDF7"/>
-            <circle cx="132" cy="52.5" r="2.1" fill="#FFFDF7"/>
-            <path d="M106 67 q8 8 16 0" stroke="#4A3B2C" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+            <!-- 손 -->
+            <circle cx="60" cy="102" r="12" fill="url(#cocoG)" stroke="#D5B489" stroke-width="3"/>
+            <!-- 발 -->
+            <ellipse cx="132" cy="158" rx="13" ry="7.5" fill="#F6E6C8" stroke="#D5B489" stroke-width="3"/>
+            <ellipse cx="158" cy="158" rx="13" ry="7.5" fill="#F6E6C8" stroke="#D5B489" stroke-width="3"/>
+            <!-- 표정 -->
+            <ellipse cx="58" cy="57" rx="8" ry="4.6" fill="#F0A9A2" opacity=".5"/>
+            <ellipse cx="124" cy="57" rx="8" ry="4.6" fill="#F0A9A2" opacity=".5"/>
+            <circle cx="84" cy="46" r="6.2" fill="#4A3B2C"/>
+            <circle cx="114" cy="46" r="6.2" fill="#4A3B2C"/>
+            <circle cx="86" cy="43.6" r="1.9" fill="#FFFDF7"/>
+            <circle cx="116" cy="43.6" r="1.9" fill="#FFFDF7"/>
+            <path d="M94 55 q10 8 20 0" stroke="#4A3B2C" stroke-width="3.2" fill="none" stroke-linecap="round"/>
           </g>
         </g>
 
