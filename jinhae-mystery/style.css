@@ -49,7 +49,7 @@ img{display:block; max-width:100%}
 .intro-inner{
   position:relative; z-index:2; display:flex; flex-direction:column;
   padding:calc(18px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom));
-  min-height:100%; width:100%; max-width:560px; margin:0 auto; gap:10px;
+  min-height:100%; width:100%; max-width:560px; margin:0 auto; gap:10px; justify-content:center;
 }
 .brand-line{
   font-size:10.5px; letter-spacing:.22em; color:#c8b8e6; display:flex; align-items:center; gap:8px;
