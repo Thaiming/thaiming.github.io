@@ -5,7 +5,8 @@
 
   const S = 1.18;            // 1m 당 화면 픽셀 (기준값)
   const SQ = 0.72;           // 세로 눌림(비스듬한 시점)
-  const WARP_K = 3.35;       // 거리 압축 계수 — 도심은 넓게, 외곽은 가깝게
+  const WARP_K = 3.2;        // 거리 압축 계수 — 도심은 넓게, 외곽은 가깝게
+  const CAM_OFF_Y = 58;      // 캐릭터를 화면 아래쪽에 두고 북쪽을 더 보여줌
   const WARP_P = 0.8;
   const ORIGIN = { lat: 35.149357, lng: 128.659597 }; // 중원로터리
   const SPEED = 34;          // px/s
@@ -671,7 +672,7 @@
       c.fillRect(0, 0, w, h);
 
       const vx = w / 2 - this.cam.x;
-      const vy = h / 2 - this.cam.y;
+      const vy = h / 2 - this.cam.y + CAM_OFF_Y;
       this.view.x = vx; this.view.y = vy;
 
       /* 정적 마을 */
@@ -807,6 +808,7 @@
         case 'wonhaeru': return 34;
         case 'namwon': return 28;
         case 'bukwon': return 36;
+        case 'rotary': return 84;
         default: return 32;
       }
     }
@@ -818,6 +820,7 @@
         case 'hexa': return -12;
         case 'wonhaeru': return -6;
         case 'post': return 10;
+        case 'rotary': return 26;
         default: return 0;
       }
     }
