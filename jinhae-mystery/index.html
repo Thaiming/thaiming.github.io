@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#151024">
+<meta name="description" content="1955년 봄, 진해 중앙로에서 사라진 사진 한 장. 진해 중앙로 6곳을 걸으며 단서를 모으는 야외 방탈출형 미스테리 산책.">
+<title>벚꽃 아래, 팔거리의 편지 · 진해 중앙로 미스테리 산책</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ───────── 인트로 ───────── -->
+  <section id="screen-intro" class="screen active">
+    <div class="intro-sky"></div>
+    <div class="petals-css" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="intro-inner">
+      <div class="brand-line"><span class="dot"></span> SCOONA MATATA · JINHAE 2026</div>
+      <h1 class="title">벚꽃 아래,<br><em>팔거리의 편지</em></h1>
+      <p class="subtitle">진해 중앙로 미스테리 산책 · 실제 장소 6곳</p>
+
+      <div class="char-stage">
+        <div class="char-glow"></div>
+        <img class="char-img" src="assets/character.png" alt="기록가 하람">
+        <div class="speech">
+          <span class="who">하람</span>
+          “1955년 봄에 찍힌 사진 한 장이 사라졌어요.<br>같이 찾아볼래요? 편지가 길을 알려줄 거예요.”
+        </div>
+      </div>
+
+      <div class="btn-col">
+        <button id="btn-start" class="btn primary">편지 펼치고 시작하기</button>
+        <button id="btn-metaverse" class="btn soft">메타버스 진해 걷기</button>
+        <button id="btn-resume" class="btn ghost hidden">이어서 하기 <span id="resume-count"></span></button>
+      </div>
+
+      <div class="intro-foot">
+        <button id="btn-testmode" class="chip-btn" aria-pressed="false">테스트 모드</button>
+        <button id="btn-sound" class="chip-btn" aria-pressed="false">소리 끔</button>
+      </div>
+      <p class="fine">도보 약 2km · 60~90분 · 벚꽃 시즌(3월 말~4월 초) 추천<br>실제 방문 없이도 ‘메타버스 걷기’로 집에서 검수할 수 있어요.</p>
+    </div>
+  </section>
+
+  <!-- ───────── 스테이지 목록 ───────── -->
+  <section id="screen-list" class="screen">
+    <header class="topbar">
+      <button class="icon-btn" data-go="intro" aria-label="뒤로">←</button>
+      <div class="topbar-title">탐방 목록<small id="list-progress-text">0 / 6</small></div>
+      <button class="icon-btn" data-go="map" aria-label="메타버스 지도">지도</button>
+    </header>
+    <div class="progress-wrap"><div class="progress"><i id="list-progress-bar"></i></div></div>
+    <div class="scroll-area">
+      <p class="lede">편지의 순서대로 걸어도 좋고, 가까운 곳부터 들러도 좋아요. 단서를 모두 모으면 사진이 복원됩니다.</p>
+      <div id="stage-list" class="stage-list"></div>
+      <div class="tips">
+        <h3>걷기 전에</h3>
+        <div id="tips-body"></div>
+      </div>
+      <div class="credit">자료 · 창원시 문화관광 / 국가유산청 / 국가기록원 / 디지털창원문화대전 / HeritageWiki<br>제작 · 스쿠나마타타</div>
+    </div>
+  </section>
+
+  <!-- ───────── 메타버스 지도 ───────── -->
+  <section id="screen-map" class="screen map-screen">
+    <canvas id="map-canvas"></canvas>
+
+    <div class="hud hud-top">
+      <button class="icon-btn glass" data-go="intro" aria-label="나가기">←</button>
+      <div class="hud-center">
+        <div class="hud-label">메타버스 진해 · 중앙로</div>
+        <div class="progress slim"><i id="map-progress-bar"></i></div>
+      </div>
+      <button class="icon-btn glass" data-go="list" aria-label="목록">☰</button>
+    </div>
+
+    <div id="spot-pill" class="spot-pill hidden">
+      <div class="pill-name"></div>
+      <button class="pill-btn"></button>
+    </div>
+
+    <div id="joystick" class="joystick" aria-hidden="true">
+      <div class="stick"></div>
+    </div>
+
+    <div class="hud hud-bottom">
+      <span class="keyhint">WASD·방향키 / 끌어서 걷기 / 눌러서 이동</span>
+      <button id="btn-recenter" class="mini-btn">중앙으로</button>
+    </div>
+  </section>
+
+  <!-- ───────── 스테이지 시트 ───────── -->
+  <section id="sheet-stage" class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-inner">
+      <div class="sheet-grip"></div>
+      <header class="sheet-head">
+        <div class="sheet-no" id="stage-no">1</div>
+        <div class="sheet-titles">
+          <h2 id="stage-name">진해역</h2>
+          <p id="stage-tag">등록문화재 제192호</p>
+        </div>
+        <button class="icon-btn" id="stage-close" aria-label="닫기">✕</button>
+      </header>
+      <div class="sheet-body" id="stage-body"></div>
+      <footer class="sheet-foot" id="stage-foot"></footer>
+    </div>
+  </section>
+
+  <!-- ───────── 편지/안내 시트 ───────── -->
+  <section id="sheet-info" class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-inner paper">
+      <div class="sheet-grip"></div>
+      <header class="sheet-head">
+        <div class="sheet-titles"><h2 id="info-name">이야기</h2><p id="info-tag"></p></div>
+        <button class="icon-btn" id="info-close" aria-label="닫기">✕</button>
+      </header>
+      <div class="sheet-body" id="info-body"></div>
+      <footer class="sheet-foot" id="info-foot"></footer>
+    </div>
+  </section>
+
+  <!-- ───────── 완주 ───────── -->
+  <section id="screen-final" class="screen">
+    <div class="scroll-area final-area">
+      <div id="certificate" class="certificate"></div>
+      <div class="btn-col pad">
+        <button id="btn-share" class="btn primary">인증 카드 공유하기</button>
+        <button class="btn ghost" data-go="list">탐방 목록으로</button>
+        <button class="btn ghost" data-go="map">메타버스에서 다시 걷기</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="data.js"></script>
+<script src="metaverse.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
