@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 <div id="app">
@@ -44,7 +44,7 @@
         <button id="btn-testmode" class="chip-btn" aria-pressed="false">테스트 모드</button>
         <button id="btn-sound" class="chip-btn" aria-pressed="false">소리 끔</button>
       </div>
-      <p class="fine">도보 약 2km · 60~90분 · 벚꽃 시즌(3월 말~4월 초) 추천<br>실제 방문 없이도 ‘메타버스 걷기’로 집에서 검수할 수 있어요.</p>
+      <p class="fine">도보 1.5km · 이동 약 29분 · 벚꽃 시즌(3월 말~4월 초) 추천<br>현장에서는 GPS로 도착을 확인하고, 집에서는 테스트 모드·메타버스 걷기로 볼 수 있어요.</p>
     </div>
   </section>
 
@@ -57,7 +57,8 @@
     </header>
     <div class="progress-wrap"><div class="progress"><i id="list-progress-bar"></i></div></div>
     <div class="scroll-area">
-      <p class="lede">편지의 순서대로 걸어도 좋고, 가까운 곳부터 들러도 좋아요. 단서를 모두 모으면 사진이 복원됩니다.</p>
+      <p class="lede">편지의 순서대로 걸어도 좋고, 가까운 곳부터 들러도 좋아요. 단서를 모두 모으면 사진이 복원됩니다. <b>도보 1.5km · 이동 약 29분</b></p>
+      <div id="list-mode" class="mode-note"></div>
       <div id="stage-list" class="stage-list"></div>
       <div class="tips">
         <h3>걷기 전에</h3>
@@ -75,6 +76,7 @@
       <button class="icon-btn glass" data-go="intro" aria-label="나가기">←</button>
       <div class="hud-center">
         <div class="hud-label">메타버스 진해 · 중앙로</div>
+        <div class="mode-badge">메타버스 모드 · GPS 없이 체험</div>
         <div class="progress slim"><i id="map-progress-bar"></i></div>
       </div>
       <button class="icon-btn glass" data-go="list" aria-label="목록">☰</button>
@@ -139,8 +141,8 @@
 
 </div>
 
-<script src="data.js?v=14"></script>
-<script src="metaverse.js?v=14"></script>
-<script src="app.js?v=14"></script>
+<script src="data.js?v=15"></script>
+<script src="metaverse.js?v=15"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

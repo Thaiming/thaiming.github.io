@@ -315,6 +315,34 @@ img{display:block; max-width:100%}
   border:1px dashed rgba(184,150,90,.4); font-size:11.2px; line-height:1.7; color:#6a5a3c;
 }
 
+/* 현장 GPS 인증 */
+.geo{margin-top:14px; border-radius:16px; padding:12px 13px; border:1px solid rgba(36,28,51,.12); background:#f7f2e8}
+.geo.arrived{background:#edf6f0; border-color:rgba(47,125,93,.36)}
+.geo.far{background:#fdf0f3; border-color:rgba(196,83,124,.3)}
+.geo.bypass{background:#f5f1fa; border-color:rgba(120,90,170,.25)}
+.geo-head{display:flex; align-items:center; gap:7px; font-family:var(--serif); font-size:13px; color:#241c33}
+.geo-dot{width:7px; height:7px; border-radius:50%; background:#c4537c; box-shadow:0 0 0 3px rgba(196,83,124,.14); flex:0 0 auto}
+.geo.arrived .geo-dot{background:#2f7d5d; box-shadow:0 0 0 3px rgba(47,125,93,.16)}
+.geo.bypass .geo-dot{background:#7a5aa8; box-shadow:0 0 0 3px rgba(122,90,168,.14)}
+.geo-badge{margin-left:auto; font-family:var(--sans); font-size:9.5px; padding:2px 8px; border-radius:99px; background:#241c33; color:#fdf8ee; letter-spacing:.02em}
+.geo.arrived .geo-badge{background:#2f7d5d}
+.geo-badge.alt{background:rgba(122,90,168,.14); color:#6a4f97; border:1px solid rgba(122,90,168,.3)}
+.geo-body{margin-top:8px; font-size:12.2px; line-height:1.7; color:#5b4f6b}
+.geo-body b{color:#241c33}
+.geo-sub{font-size:11.4px; color:#8a7a9c}
+.geo-actions{margin-top:10px; display:flex; gap:7px; flex-wrap:wrap}
+.geo-actions button{font-size:11.8px; font-weight:700; padding:9px 13px; border-radius:11px; color:#fdf8ee; background:#241c33}
+.geo-actions button[disabled]{opacity:.45}
+.answer-row input:disabled{background:#f1ece1; color:#a291b3; border-color:rgba(36,28,51,.1)}
+.answer-row button:disabled{opacity:.45}
+.answer-lock{margin-top:9px; font-size:11.5px; line-height:1.6; color:#c4537c}
+.mode-note{margin:0 2px 12px; font-size:10.8px; line-height:1.5; padding:7px 10px; border-radius:10px;
+  color:#ffd3e2; background:rgba(246,171,198,.1); border:1px solid rgba(246,171,198,.22)}
+.mode-note.test{color:#f0d6a5; background:rgba(232,200,138,.12); border-color:rgba(232,200,138,.28)}
+.walk{display:block; margin-top:6px; font-size:10.6px; color:#9d8fbb}
+.mode-badge{font-size:9px; letter-spacing:.06em; margin-top:4px; padding:2px 7px; border-radius:99px;
+  color:#ffd3e2; background:rgba(246,171,198,.16); border:1px solid rgba(246,171,198,.28)}
+
 /* 퍼즐 */
 .puzzle{margin-top:18px; border-radius:18px; padding:14px; background:#fffdf7; border:1px solid rgba(36,28,51,.1)}
 .puzzle-title{display:flex; align-items:center; gap:7px; font-family:var(--serif); font-size:14.5px; color:#241c33; margin-bottom:4px}

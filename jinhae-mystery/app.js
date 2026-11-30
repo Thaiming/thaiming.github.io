@@ -50,6 +50,135 @@
   }
   function vibrate(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
 
+  /* ───────── GPS 현장 인증 ───────── */
+  const Geo = {
+    mode: 'field',   // field | test | metaverse
+    spot: null,
+    status: 'idle',  // idle | checking | arrived | far | denied | unsupported | error
+    dist: null,
+    radius: null,
+    acc: null,
+    point: '',
+    fixAt: 0
+  };
+
+  function distanceM(lat1, lng1, lat2, lng2) {
+    const R = 6371000, toRad = Math.PI / 180;
+    const dLat = (lat2 - lat1) * toRad;
+    const dLng = (lng2 - lng1) * toRad;
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(a)));
+  }
+
+  /* 스팟마다 인정하는 지점: 기본은 스팟 좌표 한 곳, 넓은 곳은 points 여러 곳 */
+  function geoPoints(spot) {
+    const g = spot.geo || {};
+    if (g.points && g.points.length) {
+      return g.points.map((p) => ({ lat: p.lat, lng: p.lng, r: p.r || g.r || 100, label: p.label || '' }));
+    }
+    return [{ lat: spot.lat, lng: spot.lng, r: g.r || 100, label: '' }];
+  }
+  function nearestPoint(spot, lat, lng) {
+    let best = null;
+    geoPoints(spot).forEach((p) => {
+      const d = distanceM(lat, lng, p.lat, p.lng);
+      if (!best || (d - p.r) < (best.dist - best.radius)) best = { dist: Math.round(d), radius: p.r, label: p.label };
+    });
+    return best;
+  }
+
+  function locate() {
+    return new Promise((resolve) => {
+      if (!navigator.geolocation) { resolve({ status: 'unsupported' }); return; }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => resolve({
+          status: 'ok',
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+          acc: Math.round(pos.coords.accuracy || 0)
+        }),
+        (err) => resolve({ status: err && err.code === 1 ? 'denied' : 'error' }),
+        { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+      );
+    });
+  }
+
+  function fmtDist(m) {
+    if (m == null) return '-';
+    return m >= 1000 ? (m / 1000).toFixed(1) + 'km' : m + 'm';
+  }
+
+  function renderGeo() {
+    const body = $('#geo-body');
+    if (!body) return;
+    const box = $('#geo');
+    const badge = $('#geo-badge');
+    const btn = $('#geo-check');
+    const st = Geo.status;
+
+    if (box) box.className = 'geo ' + (st === 'arrived' ? 'arrived' : (st === 'far' || st === 'denied' ? 'far' : ''));
+    if (badge) {
+      badge.textContent = st === 'arrived' ? '인증 완료'
+        : st === 'far' ? '이동 필요'
+        : st === 'denied' ? '권한 필요'
+        : st === 'checking' ? '확인 중' : '현장 인증 중';
+    }
+    if (btn) btn.disabled = st === 'checking';
+
+    const accNote = (Geo.acc && Geo.acc > 30) ? ' · GPS 오차 ±' + Geo.acc + 'm' : '';
+    if (st === 'checking' || st === 'idle') {
+      body.innerHTML = '현재 위치를 확인하는 중이에요…';
+    } else if (st === 'arrived') {
+      body.innerHTML = '<b>📍 현장 도착 확인됨 (현재 ' + fmtDist(Geo.dist) + ')</b>' +
+        (Geo.point ? ' · ' + Geo.point : '') + '<br>이제 정답을 입력할 수 있어요.' + accNote;
+    } else if (st === 'far') {
+      body.innerHTML = '현재 약 <b>' + fmtDist(Geo.dist) + '</b> 떨어져 있어요 · <b>' + Geo.radius + 'm</b> 안으로 이동해 주세요.<br>' +
+        '<span class="geo-sub">장소 앞에서 「내 위치 다시 확인」을 눌러 주세요.</span>' + accNote;
+    } else if (st === 'denied') {
+      body.innerHTML = '<b>위치 권한이 꺼져 있어요.</b><br>브라우저 주소창의 자물쇠(또는 설정 → 이 사이트의 위치 접근)에서 위치를 허용한 뒤 「내 위치 다시 확인」을 눌러 주세요.';
+    } else if (st === 'unsupported') {
+      body.innerHTML = '<b>이 브라우저에서는 위치 확인을 쓸 수 없어요.</b><br>집에서 미리 보려면 인트로의 <b>테스트 모드</b>나 <b>메타버스 걷기</b>를 쓰세요.';
+    } else {
+      body.innerHTML = '<b>위치를 확인하지 못했어요.</b><br>잠시 뒤 다시 시도해 주세요. 건물 안이나 지하에서는 위치가 잘 잡히지 않아요.';
+    }
+  }
+
+  function applyGeoLock() {
+    const input = $('#answer-input');
+    if (!input) return;
+    const unlocked = Geo.mode !== 'field' || Geo.status === 'arrived';
+    input.disabled = !unlocked;
+    const btn = $('#answer-submit');
+    if (btn) btn.disabled = !unlocked;
+    const lock = $('#answer-lock');
+    if (lock) lock.classList.toggle('hidden', unlocked);
+  }
+
+  async function refreshGeo(spot) {
+    if (Geo.mode !== 'field' || !spot) return;
+    const target = spot;
+    Geo.status = 'checking';
+    renderGeo(); applyGeoLock();
+    const res = await locate();
+    if (Geo.spot !== target || Geo.mode !== 'field') return; // 시트가 바뀌었으면 버림
+    if (res.status !== 'ok') {
+      Geo.status = res.status;
+      Geo.fixAt = 0;
+      renderGeo(); applyGeoLock();
+      return;
+    }
+    const near = nearestPoint(target, res.lat, res.lng);
+    Geo.dist = near.dist; Geo.radius = near.radius; Geo.point = near.label; Geo.acc = res.acc;
+    Geo.fixAt = Date.now();
+    Geo.status = near.dist <= near.radius ? 'arrived' : 'far';
+    renderGeo(); applyGeoLock();
+    if (Geo.status === 'arrived') {
+      vibrate(30);
+      toast('현장 도착 확인됨 · 정답을 입력할 수 있어요');
+    }
+  }
+
   /* ───────── 소리 (외부 파일 없이 WebAudio) ───────── */
   const Sound = {
     ctx: null, on: false, ambientGain: null, noiseSrc: null,
@@ -150,10 +279,30 @@
   }
 
   /* ───────── 목록 ───────── */
+  function walkLine(s) {
+    if (s.walk) {
+      const m = s.walk.m >= 1000 ? (s.walk.m / 1000).toFixed(1) + 'km' : s.walk.m + 'm';
+      return '다음 · ' + s.walk.to + ' 도보 ' + s.walk.min + '분 · ' + m;
+    }
+    if (s.climb) return '코스 끝 · ' + s.climb.to + '까지 계단 도보 ' + s.climb.min + '분 · ' + s.climb.m + 'm';
+    return '';
+  }
+
   function renderList() {
     const n = clearedCount();
     $('#list-progress-text').textContent = n + ' / ' + STAGES.length;
     $('#list-progress-bar').style.width = (n / STAGES.length * 100) + '%';
+
+    const modeNote = $('#list-mode');
+    if (modeNote) {
+      if (state.test) {
+        modeNote.className = 'mode-note test';
+        modeNote.textContent = '테스트 모드 · GPS 현장 인증 없이 정답 처리 가능';
+      } else {
+        modeNote.className = 'mode-note';
+        modeNote.textContent = '현장 GPS 인증 모드 · 장소에 도착해야 정답이 인정됩니다';
+      }
+    }
 
     const wrap = $('#stage-list');
     wrap.innerHTML = '';
@@ -167,6 +316,7 @@
           '<h3>' + s.name + (done ? ' <span class="badge">단서 획득</span>' : '') + '</h3>' +
           '<p>' + s.addr + '</p>' +
           '<span class="state">' + (done ? '완료 · 다시 읽기' : s.tag) + '</span>' +
+          '<span class="walk">' + walkLine(s) + '</span>' +
         '</span>';
       b.addEventListener('click', () => openStage(s.id));
       wrap.appendChild(b);
@@ -186,6 +336,9 @@
     const s = stageById(id);
     if (!s) return;
     const done = !!state.cleared[s.id];
+    const gate = state.test ? 'test' : ((opts && opts.mode === 'metaverse') ? 'metaverse' : 'field');
+    Geo.mode = gate; Geo.spot = s;
+    Geo.status = 'idle'; Geo.dist = null; Geo.radius = null; Geo.acc = null; Geo.point = ''; Geo.fixAt = 0;
 
     $('#stage-no').textContent = done ? '✿' : s.no;
     $('#stage-name').textContent = s.name;
@@ -206,6 +359,29 @@
           '<a href="#" data-mapgo="1">메타버스에서 보기</a>' +
         '</div>' +
       '</div>';
+
+    /* 현장 GPS 인증 / 모드 배지 */
+    if (!done) {
+      if (gate === 'field') {
+        html +=
+          '<div class="geo" id="geo">' +
+            '<div class="geo-head"><span class="geo-dot"></span><b>현장 GPS 인증</b>' +
+              '<span class="geo-badge" id="geo-badge">현장 인증 중</span></div>' +
+            '<div class="geo-body" id="geo-body">현재 위치를 확인하는 중이에요…</div>' +
+            '<div class="geo-actions"><button id="geo-check">내 위치 다시 확인</button></div>' +
+          '</div>';
+      } else {
+        html +=
+          '<div class="geo bypass" id="geo">' +
+            '<div class="geo-head"><span class="geo-dot"></span><b>' +
+              (gate === 'test' ? '테스트 모드' : '메타버스 모드') + '</b>' +
+              '<span class="geo-badge alt" id="geo-badge">GPS 인증 생략</span></div>' +
+            '<div class="geo-body" id="geo-body">' + (gate === 'test'
+              ? '테스트 모드가 켜져 있어 실제 위치 확인 없이 정답을 넣어 볼 수 있어요. 인트로에서 테스트 모드를 끄면 현장 인증이 켜집니다.'
+              : '메타버스 지도에서 하람이가 이 장소에 도착했으니, 실제 위치 확인 없이 단서를 풀 수 있어요.') + '</div>' +
+          '</div>';
+      }
+    }
 
     /* 이야기 */
     html += '<div class="story">' +
@@ -229,6 +405,7 @@
               'placeholder="' + s.puzzle.placeholder + '">' +
             '<button id="answer-submit">확인</button>' +
           '</div>' +
+          '<div class="answer-lock hidden" id="answer-lock">📍 현장 도착이 확인되면 정답을 입력할 수 있어요.</div>' +
           '<div class="feedback" id="feedback" aria-live="polite"></div>' +
           '<div class="hints">' +
             '<button class="hint-btn" data-hint="1">힌트 1 <span>열기</span></button>' +
@@ -273,6 +450,11 @@
       setTimeout(() => { try { input.focus({ preventScroll: true }); } catch (e) {} }, 380);
     }
     if (submit) submit.addEventListener('click', () => checkAnswer(s));
+
+    const geoBtn = $('#geo-check');
+    if (geoBtn) geoBtn.addEventListener('click', () => refreshGeo(s));
+    applyGeoLock();
+    if (gate === 'field' && !done) refreshGeo(s);
 
     $$('#stage-body .hint-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -346,10 +528,26 @@
   function normalize(v) {
     return String(v).replace(/\s+/g, '').replace(/[,\.]/g, '').toLowerCase();
   }
-  function checkAnswer(s) {
+  async function checkAnswer(s) {
     const input = $('#answer-input');
     const fb = $('#feedback');
     if (!input) return;
+
+    /* 현장 모드에서는 GPS 도착이 확인돼야 정답을 인정합니다. */
+    if (Geo.mode === 'field') {
+      const fresh = Geo.status === 'arrived' && (Date.now() - Geo.fixAt) < 120000;
+      if (!fresh) await refreshGeo(s);
+      if (Geo.status !== 'arrived') {
+        if (fb) {
+          fb.className = 'feedback no';
+          fb.textContent = Geo.status === 'far'
+            ? '현장 도착이 확인돼야 정답이 인정돼요. 지금은 장소에서 약 ' + fmtDist(Geo.dist) + ' 떨어져 있어요.'
+            : '현장 도착이 확인돼야 정답이 인정돼요. 「내 위치 다시 확인」을 눌러 주세요.';
+        }
+        return;
+      }
+    }
+
     const raw = input.value.trim();
     if (!raw) { input.focus(); return; }
     const norm = normalize(raw);
@@ -376,8 +574,9 @@
     if (mv) mv.setCleared(Object.keys(state.cleared));
     if (mv && mv.near) showPill(mv.near);
     updateMapProgress();
-    if (first) setTimeout(() => openStage(s.id, { focus: 'clue' }), 420);
-    else openStage(s.id, { focus: 'clue' });
+    const mode = Geo.mode === 'metaverse' ? { mode: 'metaverse' } : undefined;
+    if (first) setTimeout(() => openStage(s.id, Object.assign({ focus: 'clue' }, mode)), 420);
+    else openStage(s.id, Object.assign({ focus: 'clue' }, mode));
   }
 
   /* ───────── 정보 시트 ───────── */
@@ -445,7 +644,7 @@
     pill.querySelector('.pill-btn').addEventListener('click', () => {
       const s = mv.near;
       if (!s) return;
-      if (s.type === 'stage') openStage(s.id); else openInfo(s.id);
+      if (s.type === 'stage') openStage(s.id, { mode: 'metaverse' }); else openInfo(s.id);
     });
 
     window.addEventListener('resize', () => { if (mv) mv.resize(); });
