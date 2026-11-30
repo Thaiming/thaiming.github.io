@@ -675,11 +675,26 @@
       const vy = h / 2 - this.cam.y + CAM_OFF_Y;
       this.view.x = vx; this.view.y = vy;
 
-      /* 정적 마을 */
-      c.drawImage(
-        this.staticCanvas,
-        this.world.minX + vx, this.world.minY + vy, this.world.w, this.world.h
-      );
+      /* 정적 마을 — 넓은 화면에서는 디오라마처럼 테두리를 준다 */
+      const bx = this.world.minX + vx, by = this.world.minY + vy;
+      c.save();
+      this._roundRect(c, bx, by, this.world.w, this.world.h, 30);
+      c.shadowColor = 'rgba(0,0,0,.55)';
+      c.shadowBlur = 42;
+      c.shadowOffsetY = 16;
+      c.fillStyle = '#1c1631';
+      c.fill();
+      c.shadowColor = 'transparent';
+      c.clip();
+      c.drawImage(this.staticCanvas, bx, by, this.world.w, this.world.h);
+      c.restore();
+
+      c.save();
+      this._roundRect(c, bx, by, this.world.w, this.world.h, 30);
+      c.strokeStyle = 'rgba(246,171,198,.16)';
+      c.lineWidth = 1.4;
+      c.stroke();
+      c.restore();
 
       /* 클리어 스팟 빛 */
       for (const s of this.spots) {
@@ -697,8 +712,12 @@
       /* 캐릭터 */
       this._drawPlayer(c, vx, vy);
 
-      /* 꽃잎(화면 좌표) */
+      /* 꽃잎(화면 좌표) — 지도 판 안에서만 */
+      c.save();
+      this._roundRect(c, bx, by, this.world.w, this.world.h, 30);
+      c.clip();
       this._drawPetals(c, dt, w, h);
+      c.restore();
 
       /* 라벨 */
       this._drawLabels(c, vx, vy, w, h);
