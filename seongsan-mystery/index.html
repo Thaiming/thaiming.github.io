@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#130f0b">
+<meta name="description" content="1974년 공단 공사 중 멈춘 삽. 성산패총 전시관·패각층·야철지·삼국시대 성곽을 걸으며 2,000년 전 창원의 편지를 찾는 미니 미스테리.">
+<title>조개더미 아래, 2,000년 · 창원 성산패총 미니 미스테리</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body class="theme-seongsan">
+<div id="app">
+
+  <section id="screen-intro" class="screen active">
+    <div class="intro-sky"></div>
+    <div class="petals-css" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <div class="intro-inner">
+      <div class="brand-line"><span class="dot"></span> SCOONA MATATA · 貝 <span class="ed">1974 · 성산</span></div>
+      <h1 class="title">조개더미 아래,<br><em>2,000년</em></h1>
+      <p class="subtitle">창원 성산패총 미니 미스테리 · 실제 유적 3곳</p>
+
+      <div class="char-stage">
+        <div class="char-glow"></div>
+        <img class="char-img" src="assets/character.png" alt="기록가 하람">
+        <div class="speech">
+          <span class="who">하람</span>
+          “공단을 만들려고 언덕을 깎던 날, 삽이 멈췄어요.<br>조개껍데기 5m 아래에서 2,000년 전 동전이 나왔거든요.”
+        </div>
+      </div>
+
+      <div class="btn-col">
+        <button id="btn-start" class="btn primary">발굴 일지 펼치고 시작하기</button>
+        <button id="btn-metaverse" class="btn soft">메타버스 성산 걷기</button>
+        <button id="btn-resume" class="btn ghost hidden">이어서 하기 <span id="resume-count"></span></button>
+      </div>
+
+      <div class="intro-foot">
+        <button id="btn-testmode" class="chip-btn" aria-pressed="false">테스트 모드</button>
+        <button id="btn-sound" class="chip-btn" aria-pressed="false">소리 끔</button>
+      </div>
+      <p class="fine">유적지 안 3지점 · 직선 230m · 관람 포함 30~40분<br>전시관 휴관일(월요일)에도 야외 유적·안내판으로 풀 수 있어요.</p>
+    </div>
+  </section>
+
+  <section id="screen-list" class="screen">
+    <header class="topbar">
+      <button class="icon-btn" data-go="intro" aria-label="뒤로">←</button>
+      <div class="topbar-title">탐방 목록<small id="list-progress-text">0 / 3</small></div>
+      <button class="icon-btn wide" data-go="map" aria-label="메타버스 지도">지도</button>
+    </header>
+    <div class="progress-wrap"><div class="progress"><i id="list-progress-bar"></i></div></div>
+    <div class="scroll-area">
+      <p class="lede">1974년 봄, 공단 공사가 멈춘 성산 언덕. 조개더미와 철을 만들던 구덩이, 그 위를 덮은 삼국시대 성벽까지 — 한 언덕에서 2,000년이 겹쳐 있습니다. <b>유적지 안 3지점 · 관람 포함 30~40분</b></p>
+      <div id="list-mode" class="mode-note"></div>
+      <div id="stage-list" class="stage-list"></div>
+      <div class="tips">
+        <h3>오르기 전에</h3>
+        <div id="tips-body"></div>
+      </div>
+      <div class="credit">자료 · 국가유산청 / 한국민족문화대백과사전 / 디지털창원문화대전 / 창원관광 / 경남진<br>제작 · 스쿠나마타타</div>
+    </div>
+  </section>
+
+  <section id="screen-map" class="screen map-screen">
+    <canvas id="map-canvas"></canvas>
+
+    <div class="hud hud-top">
+      <button class="icon-btn glass" data-go="intro" aria-label="나가기">←</button>
+      <div class="hud-center">
+        <div class="hud-label">메타버스 성산 · 조개더미 언덕</div>
+        <div class="mode-badge">메타버스 모드 · GPS 없이 체험</div>
+        <div class="progress slim"><i id="map-progress-bar"></i></div>
+      </div>
+      <button class="icon-btn glass" data-go="list" aria-label="목록">☰</button>
+    </div>
+
+    <div id="spot-pill" class="spot-pill hidden">
+      <div class="pill-name"></div>
+      <button class="pill-btn"></button>
+    </div>
+
+    <div id="joystick" class="joystick" aria-hidden="true"><div class="stick"></div></div>
+
+    <div class="hud hud-bottom">
+      <span class="keyhint">WASD·방향키 / 끌어서 걷기 / 눌러서 이동</span>
+      <button id="btn-recenter" class="mini-btn">중앙으로</button>
+    </div>
+  </section>
+
+  <section id="sheet-stage" class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-inner">
+      <div class="sheet-grip"></div>
+      <header class="sheet-head">
+        <div class="sheet-no" id="stage-no">1</div>
+        <div class="sheet-titles">
+          <h2 id="stage-name">성산패총 전시관</h2>
+          <p id="stage-tag">사적 제240호 · 1974</p>
+        </div>
+        <button class="icon-btn" id="stage-close" aria-label="닫기">✕</button>
+      </header>
+      <div class="sheet-body" id="stage-body"></div>
+      <footer class="sheet-foot" id="stage-foot"></footer>
+    </div>
+  </section>
+
+  <section id="sheet-info" class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-inner paper">
+      <div class="sheet-grip"></div>
+      <header class="sheet-head">
+        <div class="sheet-titles"><h2 id="info-name">이야기</h2><p id="info-tag"></p></div>
+        <button class="icon-btn" id="info-close" aria-label="닫기">✕</button>
+      </header>
+      <div class="sheet-body" id="info-body"></div>
+      <footer class="sheet-foot" id="info-foot"></footer>
+    </div>
+  </section>
+
+  <section id="screen-final" class="screen">
+    <div class="scroll-area final-area">
+      <div id="certificate" class="certificate"></div>
+      <div id="reward-zone"></div>
+      <div class="btn-col pad">
+        <button id="btn-share" class="btn primary">인증 카드 공유하기</button>
+        <button class="btn ghost" data-go="list">탐방 목록으로</button>
+        <button class="btn ghost" data-go="map">메타버스에서 다시 걷기</button>
+        <a class="btn ghost" href="../changwon-tour/">4부작 허브 · 패스포트 보기</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script src="data.js?v=1"></script>
+<script src="rewards.js?v=1"></script>
+<script src="metaverse.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>

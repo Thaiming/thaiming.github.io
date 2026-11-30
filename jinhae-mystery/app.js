@@ -266,7 +266,7 @@
     const resume = $('#btn-resume');
     if (n > 0) {
       resume.classList.remove('hidden');
-      $('#resume-count').textContent = n + '/6';
+      $('#resume-count').textContent = n + '/' + STAGES.length;
     } else {
       resume.classList.add('hidden');
     }
@@ -484,7 +484,7 @@
         }
         if (t === 'reset') {
           if (confirm('진행 상황을 모두 지우고 처음부터 시작할까요?')) {
-            state.cleared = {}; save(); closeSheet('#sheet-stage'); go('intro'); toast('진행을 초기화했어요');
+            state.cleared = {}; save(); JM.Rewards.clearPassport(); closeSheet('#sheet-stage'); go('intro'); toast('진행을 초기화했어요');
           }
         }
       });
@@ -674,6 +674,7 @@
   /* ───────── 인증 카드 ───────── */
   function renderCert() {
     const n = clearedCount();
+    JM.Rewards.markIfDone();
     const today = new Date().toLocaleDateString('ko-KR', { year: 'numeric', month: 'long', day: 'numeric' });
     const name = state.name || '';
     const stamps = STAGES.map((s) =>
@@ -695,6 +696,8 @@
       state.name = input.value;
       save();
     });
+
+    JM.Rewards.render('#reward-zone');
   }
 
   function shareCert() {
@@ -746,6 +749,16 @@
 
   /* ───────── 시작 ───────── */
   load();
+  JM.Rewards.setup({
+    appId: META.passportId || 'jinhae',
+    key: META.storageKey,
+    rewards: JM.REWARDS,
+    zone: '#reward-zone',
+    done: isDone,
+    cleared: clearedCount,
+    total: () => STAGES.length,
+    toast
+  });
   bind();
   renderIntro();
   go('intro');

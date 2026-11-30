@@ -15,7 +15,8 @@ JM.META = {
   totalKm: 1.5,
   totalMin: 29,
   season: '벚꽃 시즌(3월 말~4월 초)에 가장 좋아요',
-  storageKey: 'jinhae-mystery:v1'
+  storageKey: 'jinhae-mystery:v1',
+  passportId: 'jinhae'
 };
 
 /* 구간별 실제 도보 시간·거리 (Kakao Map 도보 경로 조회값, 2026-12-01)
@@ -317,3 +318,36 @@ JM.TIPS = [
   { t: '운영 확인', d: '흑백다방(문화공간 흑백)은 행사 일정에 따라 열려요. 원해루·선학곰탕은 휴업·폐점 상태로 표시되어 있으니 외관만 둘러보세요.' },
   { t: '더 걷고 싶다면', d: '여좌천 로망스다리와 경화역 벚꽃길은 진해역에서 이어 걷기 좋은 코스입니다.' }
 ];
+
+
+/* ───────── 완주 리워드 ───────── */
+JM.REWARDS = {
+  tips: [
+    {
+      name: '제황산 야경', tag: '진해탑 전망대 · 완주자 추천', teaser: '여덟 갈래 길의 불빛',
+      desc: '해질 무렵 진해탑 전망대에 오르면 중원로터리의 여덟 갈래 길과 항구 불빛이 한눈에 들어와요. 모노레일은 09:00~18:00, 월요일 휴무.',
+      addr: '경남 창원시 진해구 중원동로 54',
+      kakao: 'http://place.map.kakao.com/8085300',
+      naver: 'https://map.naver.com/p/search/' + encodeURIComponent('제황산공원')
+    },
+    {
+      name: '경화역 벚꽃길', tag: '폐역 벚꽃 터널 · 완주자 추천', teaser: '기차와 벚꽃',
+      desc: '기차가 멈춘 폐역 양쪽으로 벚꽃 터널이 이어져요. 군항제 때 가장 붐비니 이른 아침이 사진 찍기 좋습니다.',
+      addr: '경남 창원시 진해구 진해대로 649',
+      kakao: 'http://place.map.kakao.com/19237031',
+      naver: 'https://map.naver.com/p/search/' + encodeURIComponent('경화역 벚꽃길')
+    },
+    {
+      name: '여좌천 로망스다리', tag: '벚꽃 야경 · 완주자 추천', teaser: '물 위로 내리는 꽃잎',
+      desc: '여좌천을 따라 난 벚꽃길과 로망스다리. 밤에는 조명이 켜져 물 위로 꽃잎이 내리는 장면을 담을 수 있어요.',
+      addr: '경남 창원시 진해구 여좌동 217',
+      kakao: 'http://place.map.kakao.com/25036328',
+      naver: 'https://map.naver.com/p/search/' + encodeURIComponent('여좌천 로망스다리')
+    }
+  ],
+  coupon: {
+    store: '문화공간 흑백 · 백구로 57',
+    benefit: '음료 1잔 10% 할인 (완주 기념)',
+    terms: '완주 인증 화면 제시 · 당일 1회 · 행사 일정에 따라 사용 불가 · 직원 확인 필요'
+  }
+};

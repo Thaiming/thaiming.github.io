@@ -410,6 +410,7 @@ img{display:block; max-width:100%}
 
 /* ───────── 완주 인증 카드 ───────── */
 .final-area{display:flex; flex-direction:column; align-items:center; padding-top:calc(22px + env(safe-area-inset-top))}
+.final-area > *{flex-shrink:0}
 .certificate{
   width:100%; max-width:430px; border-radius:20px; padding:22px 20px 24px; color:#241c33;
   background:
@@ -438,9 +439,9 @@ img{display:block; max-width:100%}
 }
 .cert-name input:focus{outline:none; border-color:#b8477a}
 .cert-name span{font-size:11.5px; color:#8a7a6a}
-.stamps{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:14px 0 0}
+.stamps{display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:14px 0 0}
 .stamp{
-  border-radius:12px; padding:9px 6px 8px; text-align:center; background:rgba(255,255,255,.55);
+  flex:0 0 calc(33.333% - 6px); border-radius:12px; padding:9px 6px 8px; text-align:center; background:rgba(255,255,255,.55);
   border:1px solid rgba(184,150,90,.35);
 }
 .stamp .ico{font-size:14px; color:#c4537c}
@@ -454,6 +455,124 @@ img{display:block; max-width:100%}
 }
 .toast.show{opacity:1; transform:translateX(-50%)}
 
+@media (max-height:720px){
+  .char-img{height:170px}
+  .speech{font-size:11.8px}
+  .btn{height:46px}
+}
+
+/* ───────── 완주 리워드 ───────── */
+.rw{
+  width:100%; max-width:430px; margin-top:22px; padding:18px 16px 20px; border-radius:20px;
+  background:linear-gradient(170deg,rgba(255,255,255,.075),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.1);
+}
+.rw-head .rw-badge{
+  display:inline-block; font-size:9.5px; letter-spacing:.16em; padding:3px 9px; border-radius:99px;
+  color:var(--pink); border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.05);
+}
+.rw-head h3{margin:9px 0 4px; font-family:var(--serif); font-size:17px; color:#fff}
+.rw-head p{margin:0; font-size:11.5px; line-height:1.65; color:#a898c4}
+.rw-locked{
+  margin-top:14px; display:flex; gap:12px; align-items:center; padding:14px;
+  border-radius:14px; border:1px dashed rgba(255,255,255,.2); background:rgba(0,0,0,.18);
+}
+.rw-locked .lock{font-size:22px; filter:grayscale(1); opacity:.8}
+.rw-locked b{font-size:13px; color:#e8ddff}
+.rw-locked p{margin:3px 0 0; font-size:11.5px; color:#9d8fbb}
+.rw-teaser{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px}
+.rw-teaser .teaser{
+  border-radius:12px; padding:12px 8px; text-align:center; background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+}
+.rw-teaser .teaser span{display:block; font-family:var(--serif); font-size:15px; color:#6f6389; letter-spacing:.1em; filter:blur(2px)}
+.rw-teaser .teaser i{display:block; margin-top:5px; font-style:normal; font-size:9.6px; color:#7f739b; line-height:1.4}
+.rw-open{
+  margin-top:14px; padding:11px 13px; border-radius:12px; font-size:12px; line-height:1.6;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); color:#f2e9ff;
+}
+.rw-open b{color:var(--gold)}
+.rw-tips{display:flex; flex-direction:column; gap:9px; margin-top:12px}
+.tipcard{
+  display:flex; gap:11px; padding:13px 13px 12px; border-radius:15px;
+  background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.09);
+}
+.tc-no{font-family:var(--serif); font-size:13px; color:var(--pink); opacity:.9; padding-top:2px}
+.tc-body{flex:1; min-width:0}
+.tc-tag{font-size:9.4px; letter-spacing:.08em; color:var(--gold); margin-bottom:3px}
+.tipcard h4{margin:0; font-family:var(--serif); font-size:14.5px; color:#fff}
+.tipcard p{margin:5px 0 0; font-size:11.6px; line-height:1.65; color:#b6a9cd}
+.tc-addr{margin-top:5px; font-size:10px; color:#8d7fa8}
+.rw-links{display:flex; gap:6px; margin-top:8px}
+.rw-links a{
+  font-size:10px; padding:5px 9px; border-radius:8px; text-decoration:none; font-weight:700;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); color:#e8ddff;
+}
+.rw-links a.kakao{background:#fee500; border-color:#f2d900; color:#2b2200}
+.passport-line{
+  margin-top:12px; padding:9px 11px; border-radius:10px; font-size:11px; color:#cfc2e8;
+  background:rgba(255,255,255,.05); border:1px dashed rgba(255,255,255,.18);
+}
+.passport-line b{color:var(--gold)}
+.rw-note{margin:10px 0 0; font-size:9.5px; line-height:1.6; color:#7f739b}
+
+/* 쿠폰 */
+.coupon{
+  margin-top:14px; border-radius:16px; padding:14px 14px 13px; position:relative; overflow:hidden;
+  background:linear-gradient(160deg,#fffaf0,#f3e6ce); color:#2a2118;
+  border:1px solid rgba(150,120,80,.35);
+}
+.coupon::after{
+  content:''; position:absolute; left:0; right:0; top:44px; border-top:1.5px dashed rgba(120,90,60,.28);
+}
+.cp-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.cp-brand{font-size:8.6px; letter-spacing:.22em; color:#a8865a}
+.cp-sample{font-size:8.6px; padding:2px 7px; border-radius:99px; background:rgba(120,90,60,.1); color:#7a6040; border:1px solid rgba(120,90,60,.2)}
+.cp-store{margin-top:12px; font-size:11px; color:#7a6040; letter-spacing:.02em}
+.cp-benefit{margin-top:3px; font-family:var(--serif); font-size:16px; font-weight:700; color:#2a2118; line-height:1.4}
+.cp-terms{margin-top:6px; font-size:9.6px; line-height:1.55; color:#8a7a6a}
+.cp-btn{
+  margin-top:11px; width:100%; height:42px; border-radius:11px; font-size:12.5px; font-weight:700;
+  color:#20142a; background:linear-gradient(120deg,var(--pink-pale),var(--pink));
+}
+.coupon.used{opacity:.95}
+.cp-used{
+  margin-top:10px; padding:9px 11px; border-radius:10px; background:rgba(47,125,93,.1);
+  border:1px solid rgba(47,125,93,.28); display:flex; flex-direction:column; gap:2px;
+}
+.cp-used b{font-size:12px; color:#2f7d5d}
+.cp-used span{font-size:11px; color:#4a6a58; letter-spacing:.02em}
+.coupon.used .cp-sample{background:rgba(47,125,93,.12); color:#2f7d5d; border-color:rgba(47,125,93,.25)}
+
+/* 쿠폰 확인 모달 */
+.cp-modal{
+  position:fixed; inset:0; z-index:120; display:flex; align-items:flex-end; justify-content:center;
+  background:rgba(6,4,10,.66); backdrop-filter:blur(4px); opacity:0; pointer-events:none; transition:.24s;
+}
+.cp-modal.open{opacity:1; pointer-events:auto}
+.cp-modal-inner{
+  width:min(460px,100%); background:var(--paper); color:#241c33; border-radius:22px 22px 0 0;
+  padding:10px 18px calc(18px + env(safe-area-inset-bottom)); box-shadow:0 -20px 50px rgba(0,0,0,.4);
+  transform:translateY(20px); transition:.28s;
+}
+.cp-modal.open .cp-modal-inner{transform:none}
+.cpm-grip{width:36px; height:4px; border-radius:99px; background:rgba(36,28,51,.18); margin:0 auto 12px}
+.cp-modal h3{margin:0; font-family:var(--serif); font-size:18px}
+.cpm-q{margin:8px 0 12px; font-size:12.2px; line-height:1.7; color:#5b4f6b}
+.cpm-q b{color:#241c33}
+.cpm-box{padding:11px 12px; border-radius:12px; background:#fff8ea; border:1px dashed rgba(150,120,80,.4); display:flex; flex-direction:column; gap:3px}
+.cpm-box span{font-size:10.5px; color:#7a6040}
+.cpm-box b{font-size:14px; font-family:var(--serif)}
+.cpm-box i{font-style:normal; font-size:9.6px; color:#8a7a6a}
+.cpm-btns{display:flex; gap:8px; margin-top:14px}
+.cpm-btns button{flex:1; height:46px; border-radius:12px; font-size:13px; font-weight:700}
+.cpm-cancel{background:rgba(36,28,51,.06); color:#5b4f6b; border:1px solid rgba(36,28,51,.1)}
+.cpm-ok{color:#20142a; background:linear-gradient(120deg,var(--pink-pale),var(--pink))}
+
+@media (min-width:720px){
+  .cp-modal{align-items:center}
+  .cp-modal-inner{border-radius:22px}
+}
 @media (max-height:720px){
   .char-img{height:170px}
   .speech{font-size:11.8px}
