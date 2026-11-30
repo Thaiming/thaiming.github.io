@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>devtest</title></head>
+<body style="margin:0;background:#e9eef0;font:12px/1.5 monospace">
+<div id="log" style="padding:8px;white-space:pre;color:#134">loading…</div>
+<div style="display:flex;gap:10px;padding:10px;align-items:flex-start">
+  <iframe id="m" src="index.html?v=4" style="width:390px;height:900px;border:1px solid #333;background:#fff"></iframe>
+  <iframe id="d" src="index.html?v=4" style="width:900px;height:900px;border:1px solid #333;background:#fff"></iframe>
+</div>
+<script>
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    var out = [];
+    try {
+      var d = document.getElementById('d').contentDocument;
+      var dw = d.defaultView;
+      var f = d.getElementById('frame');
+      var r = f.getBoundingClientRect();
+      var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      var mk = function(t, x, y){ return new PointerEvent(t, {bubbles:true, clientX:x, clientY:y, button:0, pointerId:1, isPrimary:true}); };
+      f.dispatchEvent(mk('pointerdown', cx, cy));
+      dw.dispatchEvent(mk('pointermove', cx + 90, cy - 45));
+      out.push('drag transform = ' + JSON.stringify(f.style.transform));
+      out.push('moved flag     = ' + f.dataset.moved);
+      out.push('dragging class = ' + f.classList.contains('dragging'));
+
+      var m = document.getElementById('m');
+      var mw = m.contentWindow;
+      out.push('mobile css width = ' + mw.innerWidth + 'px');
+      out.push('mobile frame w   = ' + m.contentDocument.getElementById('frame').getBoundingClientRect().width.toFixed(1) + 'px');
+      out.push('mobile bubble px = ' + mw.getComputedStyle(m.contentDocument.getElementById('cocoBubble')).fontSize);
+      out.push('desktop bubble px= ' + dw.getComputedStyle(d.getElementById('cocoBubble')).fontSize);
+      out.push('mobile grid cols = ' + mw.getComputedStyle(m.contentDocument.querySelector('.grid')).gridTemplateColumns);
+      out.push('desktop grid cols= ' + dw.getComputedStyle(d.querySelector('.grid')).gridTemplateColumns);
+      out.push('mobile hOverflow = ' + (m.contentDocument.documentElement.scrollWidth > mw.innerWidth ? 'YES ' + m.contentDocument.documentElement.scrollWidth : 'no'));
+    } catch (e) { out.push('ERR ' + e.message); }
+    document.getElementById('log').textContent = out.join('\n');
+  }, 2500);
+});
+</script>
+</body></html>
