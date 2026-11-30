@@ -374,6 +374,7 @@
     state.cleared[s.id] = true;
     save();
     if (mv) mv.setCleared(Object.keys(state.cleared));
+    if (mv && mv.near) showPill(mv.near);
     updateMapProgress();
     if (first) setTimeout(() => openStage(s.id, { focus: 'clue' }), 420);
     else openStage(s.id, { focus: 'clue' });
