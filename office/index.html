@@ -3,27 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>코코 × 뚠빵 가상 오피스</title>
-<meta name="description" content="코코와 뚠빵이 함께 있는 작은 가상 사무실">
-<meta name="theme-color" content="#FFF8EE">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FBEBD2'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' font-family='sans-serif' font-weight='bold' fill='%238B6A3F'%3E%E3%85%8B%3C/text%3E%3C/svg%3E">
+<title>코코 × 뚠빵 × 마루 가상 오피스</title>
+<meta name="description" content="코코·뚠빵·마루가 함께 있는 풀사이드 가상 사무실 — 우리 셋의 작은 여행 기획실">
+<meta name="theme-color" content="#EAF6F7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23D7F1F3'/%3E%3Ctext x='50' y='73' font-size='58' text-anchor='middle' font-family='sans-serif'%3E%F0%9F%8C%8A%3C/text%3E%3C/svg%3E">
 <style>
   *{box-sizing:border-box}
   :root{
-    --cream:#FFF8EE; --paper:#FFFDF9; --ink:#4A3B2C; --ink-soft:#8C7A64; --ink-faint:#B3A390;
-    --line:#F0E2CE; --line-strong:#E6D3B8;
-    --coco:#E9C79A; --coco-deep:#C6A176; --ttun:#2F3B52;
-    --accent:#E8A0A0; --mint:#3E9B7E; --sun:#F4B942;
-    --shadow:0 12px 32px rgba(160,130,90,.14);
+    --cream:#FFF8EC; --paper:#FFFDF8; --ink:#4A4132; --ink-soft:#877C69; --ink-faint:#B2A896;
+    --line:#EDE1CD; --line-strong:#E2D3B8;
+    --aqua:#4FB6C4; --aqua-deep:#2C8894; --aqua-soft:#E3F5F7; --aqua-line:#CFE9ED;
+    --mint:#8FDCC6; --wood:#CB9F6E; --sun:#F3BE52;
+    --coco:#F6E2C4; --coco-ink:#8A6A3F; --ttun:#3B3A3C; --maru:#F6D9B0;
+    --shadow:0 14px 34px rgba(120,100,70,.13);
+    --shadow-soft:0 8px 22px rgba(120,100,70,.10);
   }
   html,body{margin:0}
   body{
     font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
     color:var(--ink);
     background:
-      radial-gradient(900px 520px at 8% -12%, #FFF1DC 0%, rgba(255,241,220,0) 62%),
-      radial-gradient(820px 520px at 102% -6%, #EFF6FF 0%, rgba(239,246,255,0) 58%),
-      #FFFBF4;
+      radial-gradient(900px 520px at 6% -14%, #E4F6F8 0%, rgba(228,246,248,0) 62%),
+      radial-gradient(760px 480px at 101% -4%, #FFF0D9 0%, rgba(255,240,217,0) 60%),
+      radial-gradient(700px 500px at 50% 108%, #EAF7F3 0%, rgba(234,247,243,0) 62%),
+      #FCF9F2;
     line-height:1.55; -webkit-font-smoothing:antialiased; word-break:keep-all;
   }
   .wrap{max-width:1060px;margin:0 auto;padding:24px 16px 56px}
@@ -32,129 +35,157 @@
   /* ---------- header ---------- */
   .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
   .brand{display:flex;align-items:center;gap:12px;min-width:0}
-  .logo{width:48px;height:48px;flex:0 0 48px;border-radius:15px;display:grid;place-items:center;
-    background:linear-gradient(160deg,#FCEED8,#EFD3A7);color:#8B6A3F;font-weight:800;font-size:23px;
-    box-shadow:inset 0 -2px 0 rgba(140,105,60,.12), 0 6px 14px rgba(180,150,110,.22)}
+  .logo{width:48px;height:48px;flex:0 0 48px;border-radius:16px;display:grid;place-items:center;font-size:23px;
+    background:linear-gradient(160deg,#DCF3F5,#B9E3E9);
+    box-shadow:inset 0 -2px 0 rgba(44,136,148,.14), 0 6px 14px rgba(120,180,190,.26)}
   h1{font-size:clamp(17px,2.3vw,22px);letter-spacing:-.02em;font-weight:800}
-  .sub{margin-top:2px;font-size:12.5px;color:var(--ink-soft)}
+  .sub{margin-top:3px;font-size:12.5px;color:var(--ink-soft)}
+  .sub b{color:var(--aqua-deep);font-weight:800}
   .top-right{display:flex;align-items:center;gap:8px}
-  .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#7A6A55;
-    background:#FFF6E7;border:1px solid var(--line);border-radius:999px;padding:6px 11px}
-  .live i{width:7px;height:7px;border-radius:50%;background:#5BC08F;box-shadow:0 0 0 3px rgba(91,192,143,.18);animation:blink 2.4s infinite}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+  .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#3F7280;
+    background:#EDF8FA;border:1px solid var(--aqua-line);border-radius:999px;padding:6px 11px}
+  .live i{width:7px;height:7px;border-radius:50%;background:#4FB6C4;box-shadow:0 0 0 3px rgba(79,182,196,.20);animation:blink 2.4s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.32}}
 
   /* ---------- cards ---------- */
-  .card{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
   .card-pad{padding:18px 18px 20px}
   .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
   .card-head h2{font-size:15.5px;font-weight:800;display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
-  .card-head .emoji{font-size:16px;filter:saturate(.9)}
+  .card-head .emoji{font-size:16px}
   .hint{font-size:11.5px;color:var(--ink-faint)}
 
-  .btn{border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:13px;border-radius:12px;
-    padding:10px 16px;background:linear-gradient(160deg,#F7DFB8,#EBC794);color:#6E5027;
-    box-shadow:0 4px 10px rgba(190,150,95,.28), inset 0 -2px 0 rgba(140,105,60,.14);transition:transform .14s, box-shadow .2s}
-  .btn:hover{transform:translateY(-1px);box-shadow:0 7px 16px rgba(190,150,95,.32), inset 0 -2px 0 rgba(140,105,60,.14)}
+  .btn{border:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:13px;border-radius:13px;
+    padding:11px 17px;color:#14545E;background:linear-gradient(160deg,#CFF0F2,#9EDBE2);
+    box-shadow:0 5px 12px rgba(90,170,182,.30), inset 0 -2px 0 rgba(44,136,148,.14);transition:transform .14s, box-shadow .2s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(90,170,182,.34), inset 0 -2px 0 rgba(44,136,148,.14)}
   .btn:active{transform:translateY(1px) scale(.99)}
   .btn.ghost{background:#FFF9EF;border:1px solid var(--line-strong);color:#7A6A55;box-shadow:none}
   .btn.ghost:hover{background:#FFF3E2}
 
   /* ---------- office scene ---------- */
   .office{padding:0}
-  .scene-wrap{position:relative;background:linear-gradient(#FDF6EA,#F9EDDA);line-height:0}
-  .scene{display:block;width:100%;height:auto}
-  .char{cursor:pointer;outline:none}
-  .char .char-inner{transform-box:fill-box;transform-origin:50% 88%;animation:breathe 4.2s ease-in-out infinite}
-  #ttunChar .char-inner{animation-delay:-1.6s}
-  @keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.012)}}
-  .char .char-inner.hop{animation:hop .62s cubic-bezier(.34,1.4,.5,1)}
-  @keyframes hop{0%{transform:translateY(0) scale(1)}28%{transform:translateY(-22px) scale(1.05,.96)}55%{transform:translateY(0) scale(.94,1.06)}78%{transform:translateY(-7px) scale(1.02)}100%{transform:translateY(0) scale(1)}}
-  .char:hover .halo,.char:focus-visible .halo{opacity:1}
-  .char:focus-visible .halo{stroke-dasharray:7 6}
-  .halo{opacity:0;transition:opacity .25s}
+  .scene-wrap{position:relative;padding:16px 16px 6px;
+    background:
+      radial-gradient(620px 300px at 78% 86%, rgba(120,214,224,.28) 0%, rgba(120,214,224,0) 70%),
+      linear-gradient(180deg,#EFFAFA 0%,#F7FBF4 45%,#FBF3E6 100%);
+    perspective:1400px}
+  .frame{position:relative;max-width:980px;margin:0 auto;border-radius:22px;overflow:hidden;
+    box-shadow:0 18px 40px rgba(90,110,90,.18), 0 0 0 1px rgba(226,211,184,.9);
+    transform-style:preserve-3d;transition:transform .55s cubic-bezier(.22,.9,.3,1);will-change:transform;
+    touch-action:pan-y}
+  .frame.dragging{transition:none;cursor:grabbing}
+  .frame img{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+  .frame .sheen{position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,rgba(255,255,255,.30) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 62%,rgba(255,255,255,.16) 100%)}
 
-  .bubble{position:absolute;top:25%;max-width:32%;padding:9px 13px;border-radius:16px;
-    background:#FFFDF7;border:1px solid var(--line-strong);box-shadow:0 8px 20px rgba(170,140,100,.16);
-    font-size:clamp(10.5px,1.45vw,13.5px);font-weight:700;line-height:1.45;color:#5B4A36;
-    line-height:1.4;opacity:0;transform:translateY(6px) scale(.96);transition:opacity .25s, transform .25s;
-    pointer-events:none;z-index:3}
-  .bubble.show{opacity:1;transform:none}
-  .bubble::after{content:"";position:absolute;bottom:-7px;width:14px;height:14px;background:inherit;
-    border-right:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong);transform:rotate(45deg)}
-  .bubble-left{left:9%}
-  .bubble-left::after{left:auto;right:18%}
-  .bubble-right{right:9%}
-  .bubble-right::after{right:auto;left:18%}
-  @media (max-width:600px){
-    .bubble{top:3%;font-size:10px;padding:6px 9px;border-radius:12px;max-width:38%}
-    .wrap{padding:18px 12px 48px}
-    .card-pad{padding:15px 14px 17px}
-    .tl{padding-left:56px}
-    .tl-time{width:46px;font-size:10px}
-    .scene-bar{padding:10px 13px}
+  .badge{position:absolute;left:2.6%;bottom:4.5%;display:inline-flex;align-items:center;gap:5px;
+    font-size:clamp(9px,1.05vw,11.5px);font-weight:800;color:#2C6E78;background:rgba(255,253,246,.86);
+    border:1px solid rgba(207,233,237,.95);border-radius:999px;padding:4px 10px;backdrop-filter:blur(4px);pointer-events:none}
+
+  /* pool bubbles */
+  .pool-bub{position:absolute;border-radius:50%;background:rgba(255,255,255,.72);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.9);pointer-events:none;animation:rise 7s linear infinite;opacity:0}
+  @keyframes rise{
+    0%{transform:translateY(0) scale(.5);opacity:0}
+    18%{opacity:.85}
+    70%{opacity:.5}
+    100%{transform:translateY(-70px) scale(1.05);opacity:0}
   }
-  .bubble.pop{animation:pop .4s cubic-bezier(.34,1.5,.5,1)}
-  @keyframes pop{0%{transform:scale(.82) translateY(8px)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
-  .bubble b{color:#8B6A3F}
 
-  .spark{position:absolute;font-size:16px;pointer-events:none;animation:floatUp 1.2s ease-out forwards;z-index:4}
-  @keyframes floatUp{0%{opacity:0;transform:translateY(0) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translateY(-58px) scale(1.15)}}
+  /* hotspots */
+  .spot{position:absolute;border:0;background:transparent;cursor:pointer;padding:0;border-radius:44%/38%;
+    -webkit-tap-highlight-color:transparent}
+  .spot::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px dashed transparent;transition:border-color .2s, background .2s}
+  .spot:hover::after,.spot:focus-visible::after{border-color:rgba(79,182,196,.85);background:rgba(143,220,198,.14)}
+  .spot:focus-visible{outline:none}
+  .spot .ping{position:absolute;inset:-6%;border-radius:inherit;border:2.5px solid rgba(79,182,196,.9);opacity:0}
+  .spot.flash .ping{animation:ping .7s ease-out}
+  @keyframes ping{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.22)}}
+  .spot-coco{left:11.5%;top:33%;width:15.5%;height:28%}
+  .spot-maru{left:37.5%;top:24.5%;width:14%;height:22%}
+  .spot-ttun{left:49.5%;top:44%;width:14.5%;height:26%}
+
+  /* bubbles */
+  .bubble{position:absolute;width:max-content;max-width:31%;padding:8px 12px;border-radius:16px;
+    background:rgba(255,253,247,.97);border:1px solid var(--aqua-line);
+    box-shadow:0 10px 22px rgba(110,140,140,.18);
+    font-size:clamp(9px,1.32vw,13px);font-weight:700;line-height:1.4;color:#4E4433;
+    opacity:0;transform:translate(-50%,-100%) translateY(8px) scale(.94);
+    transition:opacity .26s, transform .26s;pointer-events:none;z-index:4;text-align:center}
+  .bubble.show{opacity:1;transform:translate(-50%,-100%) scale(1)}
+  .bubble::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;width:13px;height:13px;
+    background:inherit;border-right:1px solid var(--aqua-line);border-bottom:1px solid var(--aqua-line);transform:rotate(45deg)}
+  .bubble b{color:var(--aqua-deep)}
+  .b-coco{left:19.2%;top:32%}
+  .b-maru{left:44.5%;top:23.5%}
+  .b-ttun{left:56.5%;top:43.5%}
+  .bubble.pop{animation:pop .42s cubic-bezier(.34,1.5,.5,1)}
+  @keyframes pop{0%{transform:translate(-50%,-100%) scale(.8)}62%{transform:translate(-50%,-100%) scale(1.06)}100%{transform:translate(-50%,-100%) scale(1)}}
+
+  .scene-hint{max-width:980px;margin:8px auto 4px;text-align:center;font-size:11.5px;color:#9AAAA4}
+
+  .spark{position:absolute;font-size:15px;pointer-events:none;animation:floatUp 1.3s ease-out forwards;z-index:5}
+  @keyframes floatUp{0%{opacity:0;transform:translateY(0) scale(.6)}22%{opacity:1}100%{opacity:0;transform:translateY(-62px) scale(1.12)}}
 
   .scene-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-    padding:12px 16px;background:#FFFBF3;border-top:1px solid var(--line)}
-  .who{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-soft)}
-  .who span.p{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:#6B5842}
-  .chip{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:#F6ECDC;color:#8B7250}
-  .chip.mint{background:#DFF2EA;color:#2F7A5F}
-  .actions{display:flex;gap:8px;align-items:center}
+    padding:13px 16px;background:linear-gradient(180deg,#FFFDF8,#FFFBF2);border-top:1px solid var(--line)}
+  .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-soft)}
+  .who .p{display:inline-flex;align-items:center;gap:7px;font-weight:800;color:#5B5241;background:#FFF8EC;
+    border:1px solid var(--line);border-radius:999px;padding:5px 11px 5px 6px;cursor:pointer;font-family:inherit;font-size:12.5px;
+    transition:transform .14s, box-shadow .2s, border-color .2s}
+  .who .p:hover{transform:translateY(-1px);border-color:var(--aqua-line);box-shadow:var(--shadow-soft)}
+  .avatar{flex:0 0 24px;width:24px;height:24px;border-radius:9px;display:grid;place-items:center;font-size:13px;line-height:1}
+  .avatar.coco{background:linear-gradient(160deg,#FDF0DC,#F2DBB6);border:1px solid #EBD6B2}
+  .avatar.ttun{background:linear-gradient(160deg,#57565A,#333236);border:1px solid #2B2A2E}
+  .avatar.maru{background:linear-gradient(160deg,#FFEBCB,#F6D29B);border:1px solid #EDD0A4}
+  .chip{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:#EFF8F8;color:#357C87;border:1px solid #DDF0F2}
+  .actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 
   /* ---------- layout ---------- */
   .grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:16px}
   .col{display:flex;flex-direction:column;gap:16px;min-width:0}
   @media (max-width:820px){.grid{grid-template-columns:1fr}}
-  .stack{margin-top:16px}
 
   /* ---------- timeline ---------- */
   .timeline{list-style:none;margin:2px 0 0;padding:0;position:relative}
   .timeline::before{content:"";position:absolute;left:25px;top:10px;bottom:14px;width:2px;border-radius:2px;
-    background:linear-gradient(#F5E3C6,#EEDCCB 55%,#F2E7DA)}
+    background:linear-gradient(#CFE9ED,#EDE1CD 55%,#F3E7D6)}
   .tl{position:relative;padding-left:62px;margin-bottom:11px}
   .tl:last-child{margin-bottom:2px}
   .tl-time{position:absolute;left:0;top:2px;width:51px;text-align:center;font-size:10.5px;font-weight:800;
-    color:#9C8462;background:#FFF6E7;border:1px solid var(--line);border-radius:9px;padding:3px 0;letter-spacing:-.01em}
+    color:#5E8B93;background:#EFF9FA;border:1px solid var(--aqua-line);border-radius:9px;padding:3px 0;letter-spacing:-.01em}
   .msg{display:flex;gap:8px;margin-bottom:7px;align-items:flex-start}
   .msg:last-child{margin-bottom:0}
   .msg.me{flex-direction:row-reverse}
-  .avatar{flex:0 0 27px;height:27px;border-radius:9px;display:grid;place-items:center;font-size:12.5px;font-weight:800;line-height:1}
-  .avatar.coco{background:linear-gradient(160deg,#FBEBD2,#F0D6AC);color:#8B6A3F;border:1px solid #EBD6B2}
-  .avatar.ttun{background:linear-gradient(160deg,#3A4760,#28324A);color:#fff;border:1px solid #232C41}
+  .msg .avatar{flex:0 0 27px;width:27px;height:27px;border-radius:10px;font-size:13.5px}
   .body{max-width:calc(100% - 40px)}
   .who-l{font-size:10.5px;font-weight:800;color:var(--ink-faint);margin:0 0 2px 3px;letter-spacing:-.01em}
   .msg.me .who-l{text-align:right;margin:0 3px 2px 0}
-  .say{background:#FFF9EF;border:1px solid var(--line);border-radius:13px;padding:7px 11px;font-size:12.8px;color:#544333}
-  .msg.me .say{background:#F2FAF6;border-color:#D8EDE4}
-  .tl-kicker{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#A08A6C;margin-bottom:4px}
-  .tl-kicker i{width:5px;height:5px;border-radius:50%;background:#E8B77C}
+  .say{background:#FFF9EF;border:1px solid var(--line);border-radius:14px;padding:7px 11px;font-size:12.8px;color:#544333}
+  .msg.me .say{background:#EFF9FA;border-color:var(--aqua-line)}
+  .tl-kicker{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#9A8C74;margin-bottom:4px}
+  .tl-kicker i{width:5px;height:5px;border-radius:50%;background:var(--mint)}
 
   /* ---------- board ---------- */
   .board-tools{display:flex;gap:8px;margin-bottom:10px}
   .board-tools input{flex:1;min-width:0;font-family:inherit;font-size:13.5px;color:var(--ink);
-    background:#FFFCF6;border:1px solid var(--line-strong);border-radius:12px;padding:11px 13px;outline:none;transition:border-color .2s, box-shadow .2s}
+    background:#FFFCF6;border:1px solid var(--line-strong);border-radius:13px;padding:11px 13px;outline:none;transition:border-color .2s, box-shadow .2s}
   .board-tools input::placeholder{color:#BFAF9B}
-  .board-tools input:focus{border-color:#E2C08A;box-shadow:0 0 0 3px rgba(240,215,170,.35)}
+  .board-tools input:focus{border-color:#9EDBE2;box-shadow:0 0 0 3px rgba(158,219,226,.30)}
   .board-tools .btn{padding:11px 15px;white-space:nowrap}
   .counts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:11px}
-  .counts span{font-size:11px;font-weight:800;color:#8A7860;background:#F8F1E5;border-radius:999px;padding:4px 9px}
+  .counts span{font-size:11px;font-weight:800;color:#847757;background:#F8F1E5;border-radius:999px;padding:4px 9px}
   .list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto}
-  .item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:13px;background:#FFFCF6;
+  .item{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:14px;background:#FFFCF6;
     border:1px solid var(--line);transition:background .2s, border-color .2s}
-  .item:hover{background:#FFF8EC;border-color:#EBD8BC}
+  .item:hover{background:#FFFBEF;border-color:#E7D7BC}
   .item .txt{flex:1;min-width:0;font-size:13.5px;color:#544333;overflow-wrap:anywhere}
   .item.done .txt{text-decoration:line-through;text-decoration-color:#C9B79F;color:#B0A08C}
   .status{border:0;cursor:pointer;font-family:inherit;font-size:10.5px;font-weight:800;padding:5px 9px;border-radius:999px;white-space:nowrap;transition:filter .2s}
   .status:hover{filter:brightness(.96)}
-  .status.todo{background:#F0EBE1;color:#8A7C67}
-  .status.doing{background:#FFE7BF;color:#96661A}
+  .status.todo{background:#EFEBE2;color:#877A64}
+  .status.doing{background:#D9F2F4;color:#2C7D88}
   .status.done{background:#DAF0E6;color:#2C7558}
   .del{border:0;background:transparent;cursor:pointer;color:#CBBBAA;font-size:15px;line-height:1;padding:4px 5px;border-radius:8px}
   .del:hover{color:#D98C8C;background:#FDF1F1}
@@ -163,17 +194,36 @@
   /* ---------- memo ---------- */
   .memo-card{display:flex;flex-direction:column;flex:1;max-height:560px}
   .memo-wrap{position:relative;border-radius:18px;padding:2px;flex:1;display:flex;flex-direction:column;
-    background:repeating-linear-gradient(180deg,#FFFCF4,#FFFCF4 27px,#F4E8D6 28px)}
+    background:repeating-linear-gradient(180deg,#FFFCF4,#FFFCF4 27px,#EFF3E6 28px)}
   textarea#memo{width:100%;flex:1;min-height:132px;resize:vertical;font-family:inherit;font-size:14px;line-height:28px;color:#544333;
     background:transparent;border:0;outline:none;padding:6px 4px;display:block}
   .memo-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11.5px;color:var(--ink-faint)}
-  .saved{display:inline-flex;align-items:center;gap:5px;font-weight:800;color:#4E9B7F;opacity:0;transition:opacity .35s}
+  .saved{display:inline-flex;align-items:center;gap:5px;font-weight:800;color:#2C8C84;opacity:0;transition:opacity .35s}
   .saved.on{opacity:1}
 
-  footer{margin-top:26px;text-align:center;font-size:11.5px;color:#B3A390;line-height:1.7}
-  footer b{color:#9C8462}
+  footer{margin-top:26px;text-align:center;font-size:11.5px;color:#B2A896;line-height:1.75}
+  footer b{color:#8E8A72}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+
+  @media (max-width:600px){
+    .wrap{padding:16px 11px 44px}
+    .card-pad{padding:15px 14px 17px}
+    .scene-wrap{padding:9px 9px 2px}
+    .frame{border-radius:16px}
+    .bubble{padding:5px 8px;border-radius:11px;max-width:38%}
+    .bubble::after{width:10px;height:10px;bottom:-5px;margin-left:-5px}
+    .badge{padding:3px 7px}
+    .scene-bar{padding:11px 11px}
+    .tl{padding-left:52px}
+    .tl-time{width:44px;font-size:9.5px;padding:2px 0}
+    .timeline::before{left:21px}
+    .who{font-size:11.5px;gap:6px}
+    .who .p{padding:4px 9px 4px 5px;font-size:11.5px}
+    .avatar{flex:0 0 21px;width:21px;height:21px;font-size:12px}
+    .chip{font-size:9.5px;padding:2px 6px}
+    .actions{width:100%;justify-content:space-between}
+  }
 </style>
 </head>
 <body>
@@ -181,10 +231,10 @@
 
   <header class="top">
     <div class="brand">
-      <div class="logo" aria-hidden="true">ㅋ</div>
+      <div class="logo" aria-hidden="true">🌊</div>
       <div>
-        <h1>코코 × 뚠빵 가상 오피스</h1>
-        <p class="sub">2026년 11월 30일 월요일 · 우리 둘의 작은 사무실</p>
+        <h1>코코 × 뚠빵 × 마루 가상 오피스</h1>
+        <p class="sub">우리 셋의 작은 여행 기획실 · <b>언제 같이 놀러갈지 정하는 팀</b></p>
       </div>
     </div>
     <div class="top-right">
@@ -192,355 +242,47 @@
     </div>
   </header>
 
-  <!-- ================= 사무실 장면 ================= -->
-  <section class="card office" aria-label="가상 사무실 장면">
+  <!-- ================= 풀사이드 오피스 장면 ================= -->
+  <section class="card office" aria-label="풀사이드 가상 사무실 장면">
     <div class="scene-wrap" id="sceneWrap">
-      <div class="bubble bubble-left show" id="cocoBubble"><b>코코</b> · 뚠빵 뽷!!!!!!</div>
-      <div class="bubble bubble-right show" id="ttunBubble"><b>뚠빵</b> · 코코 뽷!!!!!!</div>
+      <div class="frame" id="frame">
+        <picture>
+          <source srcset="office-3d.webp" type="image/webp">
+          <img src="office-3d.jpg" width="1400" height="933" alt="햇살 드는 우드톤 미니어처 사무실. 왼쪽 책상에 크림색 포메라니안 코코, 가운데 책상에 치즈색 고양이 마루, 오른쪽 책상에 차콜색 아기 펭귄 뚠빵이 앉아 일하고 있고, 오른쪽 아래에는 하늘색 타일 미니 수영장이 있다">
+        </picture>
 
-      <svg class="scene" viewBox="0 0 1200 600" role="img" aria-label="햇살 드는 작업실, 왼쪽 책상에 코코가, 오른쪽 책상에 뚠빵이 앉아 있다">
-        <defs>
-          <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#FEF7EB"/><stop offset="1" stop-color="#F7E8D4"/>
-          </linearGradient>
-          <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#B9E1F8"/><stop offset=".62" stop-color="#E1F2FF"/><stop offset="1" stop-color="#FBF9F0"/>
-          </linearGradient>
-          <linearGradient id="beamG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#FFF7DE" stop-opacity=".95"/>
-            <stop offset="1" stop-color="#FFF7DE" stop-opacity="0"/>
-          </linearGradient>
-          <linearGradient id="cocoG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#FDF3DF"/><stop offset="1" stop-color="#EDD5A9"/>
-          </linearGradient>
-          <linearGradient id="deskG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#F0D7B0"/><stop offset="1" stop-color="#DDBB8B"/>
-          </linearGradient>
-          <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#EBD4B4"/><stop offset="1" stop-color="#DFC29C"/>
-          </linearGradient>
-          <linearGradient id="potG" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#EFC0A0"/><stop offset="1" stop-color="#D79A78"/>
-          </linearGradient>
-          <radialGradient id="sunGlow">
-            <stop offset="0" stop-color="#FFF3C6" stop-opacity=".95"/><stop offset="1" stop-color="#FFF3C6" stop-opacity="0"/>
-          </radialGradient>
-          <pattern id="stripe" width="58" height="12" patternUnits="userSpaceOnUse">
-            <rect x="0" y="10" width="58" height="2" fill="#F1E0C8" opacity=".55"/>
-          </pattern>
-          <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
-            <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#C7A57B" flood-opacity=".28"/>
-          </filter>
-        </defs>
+        <span class="sheen" aria-hidden="true"></span>
 
-        <!-- wall / floor -->
-        <rect x="0" y="0" width="1200" height="472" fill="url(#wallG)"/>
-        <rect x="0" y="0" width="1200" height="472" fill="url(#stripe)"/>
-        <rect x="0" y="472" width="1200" height="128" fill="url(#floorG)"/>
-        <g stroke="#D3B590" stroke-width="2" opacity=".45">
-          <line x1="0" y1="508" x2="1200" y2="508"/>
-          <line x1="0" y1="552" x2="1200" y2="552"/>
-          <line x1="0" y1="592" x2="1200" y2="592"/>
-          <line x1="210" y1="472" x2="176" y2="508"/>
-          <line x1="640" y1="472" x2="620" y2="508"/>
-          <line x1="1010" y1="472" x2="1030" y2="508"/>
-        </g>
-        <rect x="0" y="462" width="1200" height="12" fill="#F3E3C9"/>
-        <rect x="0" y="462" width="1200" height="2.5" fill="#E4CFAF"/>
+        <!-- 수영장 물방울 -->
+        <span class="pool-bub" style="left:71%;top:74%;width:9px;height:9px;animation-delay:.2s" aria-hidden="true"></span>
+        <span class="pool-bub" style="left:78%;top:82%;width:6px;height:6px;animation-delay:2.1s" aria-hidden="true"></span>
+        <span class="pool-bub" style="left:86%;top:70%;width:8px;height:8px;animation-delay:3.6s" aria-hidden="true"></span>
+        <span class="pool-bub" style="left:91%;top:80%;width:5px;height:5px;animation-delay:5.0s" aria-hidden="true"></span>
 
-        <!-- sunbeam -->
-        <polygon points="362,300 698,300 916,600 176,600" fill="url(#beamG)" opacity=".55"/>
+        <span class="badge" aria-hidden="true">🌴 풀사이드 오피스</span>
 
-        <!-- bookshelf -->
-        <g>
-          <rect x="56" y="146" width="246" height="316" rx="12" fill="#E7CB9F" stroke="#D3B183" stroke-width="3"/>
-          <rect x="69" y="159" width="220" height="290" rx="6" fill="#F8EAD1"/>
-          <g fill="#E2C69C">
-            <rect x="69" y="244" width="220" height="7"/>
-            <rect x="69" y="334" width="220" height="7"/>
-            <rect x="69" y="424" width="220" height="7"/>
-          </g>
-          <!-- top shelf books -->
-          <g>
-            <rect x="80" y="196" width="15" height="48" rx="3" fill="#CBA6A0"/>
-            <rect x="97" y="188" width="13" height="56" rx="3" fill="#A8C3A0"/>
-            <rect x="112" y="202" width="17" height="42" rx="3" fill="#AAB9D4"/>
-            <rect x="131" y="190" width="12" height="54" rx="3" fill="#E3C78C"/>
-            <rect x="145" y="200" width="16" height="44" rx="3" fill="#B9A6C9"/>
-            <path d="M170 244 l30 -44 l9 6 l-26 38 z" fill="#CBB59A"/>
-            <rect x="208" y="200" width="14" height="44" rx="3" fill="#9FC6C0"/>
-            <rect x="224" y="192" width="12" height="52" rx="3" fill="#D9B39F"/>
-            <rect x="238" y="204" width="16" height="40" rx="3" fill="#B8C99B"/>
-          </g>
-          <!-- middle shelf -->
-          <g>
-            <rect x="82" y="288" width="14" height="46" rx="3" fill="#A8B8CF"/>
-            <rect x="98" y="280" width="16" height="54" rx="3" fill="#E0C08D"/>
-            <rect x="116" y="294" width="12" height="40" rx="3" fill="#CDA9A3"/>
-            <rect x="236" y="284" width="14" height="50" rx="3" fill="#9FC0B8"/>
-            <rect x="252" y="292" width="16" height="42" rx="3" fill="#C6B79A"/>
-          </g>
-          <!-- bottom shelf -->
-          <g>
-            <rect x="80" y="376" width="16" height="48" rx="3" fill="#E3C78C"/>
-            <rect x="98" y="384" width="13" height="40" rx="3" fill="#B2A7C6"/>
-            <rect x="113" y="370" width="15" height="54" rx="3" fill="#A9C4A0"/>
-            <rect x="130" y="382" width="12" height="42" rx="3" fill="#CBA6A0"/>
-            <g>
-              <rect x="196" y="368" width="46" height="56" rx="7" fill="#EED9BC" stroke="#DCC1A0" stroke-width="2"/>
-              <circle cx="219" cy="392" r="13" fill="#F6E7D2" stroke="#E2C9AB" stroke-width="2"/>
-              <path d="M212 388 q7 -7 14 0" stroke="#D9A98A" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-            </g>
-          </g>
-          <!-- trailing plant on top -->
-          <g>
-            <rect x="150" y="112" width="44" height="34" rx="8" fill="url(#potG)"/>
-            <path d="M172 112 q-2 -22 8 -34" stroke="#7FA97F" stroke-width="3" fill="none"/>
-            <ellipse cx="182" cy="76" rx="11" ry="7" fill="#8FBC8A" transform="rotate(-24 182 76)"/>
-            <ellipse cx="164" cy="84" rx="10" ry="6" fill="#A5C99C" transform="rotate(20 164 84)"/>
-            <ellipse cx="188" cy="94" rx="9" ry="5.5" fill="#7FA97F" transform="rotate(-8 188 94)"/>
-          </g>
-        </g>
+        <!-- 말풍선 -->
+        <div class="bubble b-coco" id="cocoBubble" role="status"><b>코코</b> · 뚠빵 뽷!!!!!!</div>
+        <div class="bubble b-maru" id="maruBubble" role="status"><b>마루</b> · 야옹! 회의 시작해요</div>
+        <div class="bubble b-ttun" id="ttunBubble" role="status"><b>뚠빵</b> · 코코 뽷!!!!!!</div>
 
-        <!-- whiteboard -->
-        <g filter="url(#soft)">
-          <rect x="768" y="86" width="356" height="216" rx="12" fill="#FFFFFF" stroke="#E4D7C1" stroke-width="5"/>
-          <g stroke="#D8CFC0" stroke-width="3" stroke-linecap="round">
-            <line x1="792" y1="122" x2="986" y2="122"/>
-            <line x1="792" y1="140" x2="946" y2="140"/>
-          </g>
-          <line x1="792" y1="166" x2="900" y2="166" stroke="#8FB4D9" stroke-width="5" stroke-linecap="round"/>
-          <line x1="792" y1="184" x2="864" y2="184" stroke="#E5A0A0" stroke-width="5" stroke-linecap="round"/>
-          <g fill="#B9C6B1">
-            <rect x="792" y="240" width="12" height="34" rx="3"/>
-            <rect x="810" y="224" width="12" height="50" rx="3"/>
-            <rect x="828" y="252" width="12" height="22" rx="3"/>
-            <rect x="846" y="234" width="12" height="40" rx="3"/>
-          </g>
-          <!-- sticky notes -->
-          <g transform="rotate(-4 1010 138)">
-            <rect x="986" y="112" width="52" height="52" rx="4" fill="#FCE38A"/>
-            <g stroke="#D9B83F" stroke-width="2" stroke-linecap="round" opacity=".75">
-              <line x1="996" y1="128" x2="1028" y2="128"/>
-              <line x1="996" y1="140" x2="1020" y2="140"/>
-            </g>
-          </g>
-          <g transform="rotate(3 1072 138)">
-            <rect x="1046" y="110" width="54" height="54" rx="4" fill="#F9C4C4"/>
-            <g stroke="#DA9A9A" stroke-width="2" stroke-linecap="round" opacity=".8">
-              <line x1="1056" y1="128" x2="1090" y2="128"/>
-              <line x1="1056" y1="140" x2="1078" y2="140"/>
-            </g>
-          </g>
-          <g transform="rotate(-2 1020 208)">
-            <rect x="994" y="182" width="52" height="52" rx="4" fill="#BFE6D5"/>
-            <g stroke="#7EB9A1" stroke-width="2" stroke-linecap="round" opacity=".8">
-              <line x1="1004" y1="200" x2="1036" y2="200"/>
-              <line x1="1004" y1="212" x2="1026" y2="212"/>
-            </g>
-          </g>
-          <!-- marker tray -->
-          <rect x="900" y="292" width="196" height="12" rx="6" fill="#EBDFCA"/>
-          <rect x="920" y="284" width="42" height="9" rx="4" fill="#8FB4D9"/>
-          <rect x="970" y="284" width="42" height="9" rx="4" fill="#E5A0A0"/>
-        </g>
-
-        <!-- window -->
-        <g>
-          <rect x="336" y="44" width="388" height="268" rx="14" fill="#FFFBF2" stroke="#E9D5B7" stroke-width="7"/>
-          <rect x="354" y="62" width="352" height="232" rx="6" fill="url(#skyG)"/>
-          <circle cx="642" cy="112" r="62" fill="url(#sunGlow)"/>
-          <circle cx="642" cy="112" r="28" fill="#FFEBA6"/>
-          <g fill="#FFFFFF" opacity=".92">
-            <ellipse cx="432" cy="122" rx="42" ry="17"/>
-            <ellipse cx="470" cy="112" rx="28" ry="16"/>
-            <ellipse cx="536" cy="212" rx="34" ry="13"/>
-            <ellipse cx="566" cy="206" rx="22" ry="11"/>
-          </g>
-          <rect x="524" y="62" width="9" height="232" fill="#F2E2C7"/>
-          <rect x="354" y="172" width="352" height="9" fill="#F2E2C7"/>
-          <rect x="322" y="304" width="416" height="17" rx="7" fill="#F1DDC1"/>
-          <rect x="322" y="318" width="416" height="4" rx="2" fill="#E4CFB0"/>
-          <!-- curtains -->
-          <path d="M318 42 q30 14 26 274 h-32 z" fill="#EFC9C1"/>
-          <path d="M742 42 q-30 14 -26 274 h32 z" fill="#EFC9C1"/>
-          <!-- small plant on sill -->
-          <g>
-            <path d="M646 276 h44 l-6 28 h-32 z" fill="url(#potG)"/>
-            <ellipse cx="668" cy="262" rx="13" ry="9" fill="#8FBC8A" transform="rotate(-18 668 262)"/>
-            <ellipse cx="652" cy="268" rx="11" ry="7" fill="#A5C99C" transform="rotate(22 652 268)"/>
-            <ellipse cx="684" cy="270" rx="10" ry="7" fill="#7FA97F" transform="rotate(-30 684 270)"/>
-          </g>
-        </g>
-
-        <!-- floor plant between desks -->
-        <g>
-          <path d="M562 430 h72 l-9 88 h-54 z" fill="url(#potG)"/>
-          <rect x="556" y="424" width="84" height="14" rx="7" fill="#E7B393"/>
-          <g stroke="#7FA97F" stroke-width="3.4" fill="none" stroke-linecap="round">
-            <path d="M598 424 q-4 -50 -26 -74"/>
-            <path d="M598 424 q2 -56 22 -84"/>
-            <path d="M598 424 q-2 -34 4 -58"/>
-          </g>
-          <ellipse cx="570" cy="346" rx="17" ry="10" fill="#8FBC8A" transform="rotate(-34 570 346)"/>
-          <ellipse cx="622" cy="334" rx="17" ry="10" fill="#A5C99C" transform="rotate(28 622 334)"/>
-          <ellipse cx="604" cy="364" rx="13" ry="8" fill="#7FA97F" transform="rotate(6 604 364)"/>
-          <ellipse cx="556" cy="378" rx="13" ry="8" fill="#9CC394" transform="rotate(-18 556 378)"/>
-        </g>
-
-        <!-- ================= 코코 ================= -->
-        <g class="char" id="cocoChar" role="button" tabindex="0" aria-label="코코에게 인사하기" transform="translate(236,240) scale(1)">
-          <g class="char-inner">
-            <ellipse cx="100" cy="176" rx="68" ry="9" fill="#B99B72" opacity=".12"/>
-            <circle class="halo" cx="100" cy="98" r="92" fill="none" stroke="#E7C48B" stroke-width="3"/>
-            <!-- outline -->
-            <g stroke="#D6B68C" stroke-linecap="round" stroke-linejoin="round" fill="none">
-              <path d="M30 45 H150" stroke-width="32"/>
-              <path d="M150 45 V150" stroke-width="32"/>
-              <path d="M150 100 H62" stroke-width="32"/>
-            </g>
-            <!-- body (ㅋ) -->
-            <g stroke="url(#cocoG)" stroke-linecap="round" stroke-linejoin="round" fill="none">
-              <path d="M30 45 H150" stroke-width="26"/>
-              <path d="M150 45 V150" stroke-width="26"/>
-              <path d="M150 100 H62" stroke-width="26"/>
-            </g>
-            <!-- 표정 -->
-            <ellipse cx="58" cy="49" rx="7.5" ry="4.2" fill="#F0A9A2" opacity=".5"/>
-            <ellipse cx="124" cy="49" rx="7.5" ry="4.2" fill="#F0A9A2" opacity=".5"/>
-            <circle cx="80" cy="43" r="5.8" fill="#4A3B2C"/>
-            <circle cx="112" cy="43" r="5.8" fill="#4A3B2C"/>
-            <circle cx="81.8" cy="40.9" r="1.8" fill="#FFFDF7"/>
-            <circle cx="113.8" cy="40.9" r="1.8" fill="#FFFDF7"/>
-            <path d="M90 50.5 q6 6 12 0" stroke="#4A3B2C" stroke-width="3" fill="none" stroke-linecap="round"/>
-          </g>
-        </g>
-
-        <!-- ================= 뚠빵 ================= -->
-        <g class="char" id="ttunChar" role="button" tabindex="0" aria-label="뚠빵에게 인사하기" transform="translate(820,228) scale(.85)">
-          <g class="char-inner">
-            <ellipse cx="100" cy="198" rx="64" ry="11" fill="#2F3B52" opacity=".14"/>
-            <circle class="halo" cx="100" cy="118" r="104" fill="none" stroke="#9FD8C8" stroke-width="3"/>
-            <!-- feet -->
-            <ellipse cx="76" cy="200" rx="20" ry="9" fill="#F2A65E"/>
-            <ellipse cx="124" cy="200" rx="20" ry="9" fill="#F2A65E"/>
-            <!-- body -->
-            <ellipse cx="100" cy="124" rx="63" ry="74" fill="#2F3B52"/>
-            <!-- flippers -->
-            <path d="M41 102 q-16 44 6 68 q15 -22 12 -60 z" fill="#26314A"/>
-            <path d="M159 102 q16 44 -6 68 q-15 -22 -12 -60 z" fill="#26314A"/>
-            <!-- belly -->
-            <ellipse cx="100" cy="140" rx="43" ry="54" fill="#FFF8EC"/>
-            <!-- eyes -->
-            <ellipse cx="80" cy="94" rx="14" ry="16" fill="#FFFFFF"/>
-            <ellipse cx="120" cy="94" rx="14" ry="16" fill="#FFFFFF"/>
-            <circle cx="82" cy="96" r="7.2" fill="#233047"/>
-            <circle cx="118" cy="96" r="7.2" fill="#233047"/>
-            <circle cx="84.5" cy="93" r="2.4" fill="#FFFFFF"/>
-            <circle cx="120.5" cy="93" r="2.4" fill="#FFFFFF"/>
-            <!-- beak -->
-            <path d="M87 110 q13 -5 26 0 q-5 16 -13 16 q-8 0 -13 -16 z" fill="#F2A65E"/>
-            <!-- cheeks -->
-            <ellipse cx="58" cy="112" rx="9" ry="6" fill="#F5A9A9" opacity=".75"/>
-            <ellipse cx="142" cy="112" rx="9" ry="6" fill="#F5A9A9" opacity=".75"/>
-            <!-- scarf -->
-            <path d="M78 128 q22 15 44 0 l-5 13 q-17 11 -34 0 z" fill="#9FD8C8"/>
-            <!-- hat -->
-            <path d="M52 66 q48 -46 96 0 z" fill="#E8A0A0"/>
-            <rect x="45" y="60" width="110" height="13" rx="6.5" fill="#D98C8C"/>
-            <circle cx="100" cy="25" r="9.5" fill="#FFF3E6"/>
-          </g>
-        </g>
-
-        <!-- ================= 왼쪽 책상 (코코) ================= -->
-        <g>
-          <rect x="54" y="402" width="474" height="20" rx="8" fill="url(#deskG)"/>
-          <rect x="54" y="420" width="474" height="11" rx="4" fill="#CBAA7B"/>
-          <rect x="84" y="430" width="22" height="114" rx="7" fill="#D9B98C"/>
-          <rect x="476" y="430" width="22" height="114" rx="7" fill="#D9B98C"/>
-          <g>
-            <rect x="180" y="430" width="150" height="94" rx="9" fill="#EACCA4"/>
-            <rect x="192" y="444" width="126" height="30" rx="5" fill="#F6E6CC" stroke="#DFC29B" stroke-width="2"/>
-            <rect x="192" y="482" width="126" height="30" rx="5" fill="#F6E6CC" stroke="#DFC29B" stroke-width="2"/>
-            <rect x="240" y="456" width="30" height="5" rx="2.5" fill="#D3B489"/>
-            <rect x="240" y="494" width="30" height="5" rx="2.5" fill="#D3B489"/>
-          </g>
-          <!-- 노트북 -->
-          <g>
-            <rect x="88" y="350" width="98" height="58" rx="7" fill="#4E5A6E"/>
-            <rect x="94" y="356" width="86" height="46" rx="3" fill="#C7E5F4"/>
-            <rect x="94" y="356" width="86" height="12" rx="3" fill="#DAEEF9"/>
-            <rect x="100" y="374" width="34" height="4" rx="2" fill="#9FC4DC"/>
-            <rect x="100" y="384" width="52" height="4" rx="2" fill="#B6D6E7"/>
-            <rect x="80" y="404" width="114" height="9" rx="4.5" fill="#5E6B80"/>
-            <circle cx="137" cy="408" r="2" fill="#8B99AE"/>
-          </g>
-          <!-- 커피잔 -->
-          <g>
-            <path d="M424 374 h46 l-6 36 h-34 z" fill="#FFF7EC" stroke="#E1C9AB" stroke-width="2.5"/>
-            <path d="M470 382 q15 3 1 18" stroke="#E1C9AB" stroke-width="3" fill="none"/>
-            <ellipse cx="447" cy="374" rx="23" ry="5" fill="#E9D2B4"/>
-            <g stroke="#E7D8C4" stroke-width="3" fill="none" opacity=".9" stroke-linecap="round">
-              <path d="M438 362 q7 -10 0 -20"/>
-              <path d="M452 360 q7 -10 0 -18"/>
-            </g>
-          </g>
-          <!-- 서류 -->
-          <g transform="rotate(-4 350 390)">
-            <rect x="316" y="372" width="56" height="34" rx="3" fill="#FFFCF4" stroke="#E6D6BE" stroke-width="2"/>
-            <g stroke="#DCCBB2" stroke-width="2.4" stroke-linecap="round">
-              <line x1="324" y1="382" x2="364" y2="382"/>
-              <line x1="324" y1="391" x2="354" y2="391"/>
-            </g>
-          </g>
-        </g>
-
-        <!-- ================= 오른쪽 책상 (뚠빵) ================= -->
-        <g>
-          <rect x="700" y="402" width="466" height="20" rx="8" fill="url(#deskG)"/>
-          <rect x="700" y="420" width="466" height="11" rx="4" fill="#CBAA7B"/>
-          <rect x="728" y="430" width="22" height="114" rx="7" fill="#D9B98C"/>
-          <rect x="1116" y="430" width="22" height="114" rx="7" fill="#D9B98C"/>
-          <!-- 머그컵 -->
-          <g>
-            <rect x="736" y="366" width="40" height="42" rx="7" fill="#FFF7EC" stroke="#E1C9AB" stroke-width="2.5"/>
-            <path d="M776 376 q15 4 0 20" stroke="#E1C9AB" stroke-width="3" fill="none"/>
-            <rect x="736" y="380" width="40" height="9" fill="#BFE6D5" opacity=".8"/>
-            <g stroke="#E7D8C4" stroke-width="3" fill="none" opacity=".9" stroke-linecap="round">
-              <path d="M746 356 q7 -10 0 -20"/>
-              <path d="M762 354 q7 -10 0 -18"/>
-            </g>
-          </g>
-          <!-- 노트북 -->
-          <g>
-            <rect x="1022" y="352" width="98" height="58" rx="7" fill="#4E5A6E"/>
-            <rect x="1028" y="358" width="86" height="46" rx="3" fill="#C7E5F4"/>
-            <rect x="1028" y="358" width="86" height="12" rx="3" fill="#DAEEF9"/>
-            <rect x="1034" y="376" width="30" height="4" rx="2" fill="#9FC4DC"/>
-            <rect x="1034" y="386" width="48" height="4" rx="2" fill="#B6D6E7"/>
-            <rect x="1014" y="406" width="114" height="9" rx="4.5" fill="#5E6B80"/>
-            <circle cx="1071" cy="410" r="2" fill="#8B99AE"/>
-          </g>
-          <!-- 노트 -->
-          <g transform="rotate(3 940 388)">
-            <rect x="900" y="370" width="62" height="36" rx="3" fill="#FFFCF4" stroke="#E6D6BE" stroke-width="2"/>
-            <g stroke="#DCCBB2" stroke-width="2.4" stroke-linecap="round">
-              <line x1="908" y1="381" x2="952" y2="381"/>
-              <line x1="908" y1="391" x2="940" y2="391"/>
-            </g>
-          </g>
-        </g>
-      </svg>
+        <!-- 캐릭터 클릭 영역 -->
+        <button class="spot spot-coco" type="button" data-who="coco" aria-label="코코에게 인사하기"><span class="ping"></span></button>
+        <button class="spot spot-maru" type="button" data-who="maru" aria-label="마루에게 인사하기"><span class="ping"></span></button>
+        <button class="spot spot-ttun" type="button" data-who="ttun" aria-label="뚠빵에게 인사하기"><span class="ping"></span></button>
+      </div>
+      <p class="scene-hint">🌊 장면을 좌우로 드래그하면 살짝 기울어요 · 캐릭터를 눌러도 인사해요</p>
     </div>
 
     <div class="scene-bar">
       <div class="who">
-        <span class="p"><span class="avatar coco" style="width:22px;height:22px;flex:0 0 22px;font-size:11px">ㅋ</span>코코 <span class="chip" id="cocoMood">커피 타는 중</span></span>
-        <span class="p"><span class="avatar ttun" style="width:22px;height:22px;flex:0 0 22px;font-size:11px">펭</span>뚠빵 <span class="chip mint" id="ttunMood">업무 중</span></span>
+        <button class="p" type="button" data-who="coco"><span class="avatar coco">🐶</span>코코 <span class="chip" id="cocoMood">커피 타는 중</span></button>
+        <button class="p" type="button" data-who="ttun"><span class="avatar ttun">🐧</span>뚠빵 <span class="chip" id="ttunMood">업무 중</span></button>
+        <button class="p" type="button" data-who="maru"><span class="avatar maru">🐱</span>마루 <span class="chip" id="maruMood">일정 정리 중</span></button>
       </div>
       <div class="actions">
-        <span class="hint">캐릭터를 눌러도 인사해요</span>
-        <button class="btn" id="greetBtn" type="button">👋 인사하기</button>
+        <span class="hint">셋 다 물놀이 계획 세우는 중</span>
+        <button class="btn" id="greetBtn" type="button">👋 셋이 인사하기</button>
       </div>
     </div>
   </section>
@@ -549,7 +291,7 @@
     <!-- ============ 타임라인 ============ -->
     <section class="card card-pad" aria-labelledby="tlTitle">
       <div class="card-head">
-        <h2 id="tlTitle"><span class="emoji">💌</span>오늘의 비서 교신 타임라인</h2>
+        <h2 id="tlTitle"><span class="emoji">💌</span>오피스 교신 타임라인</h2>
         <span class="hint">2026.11.30 · 코코 ↔ 뚠빵</span>
       </div>
 
@@ -557,52 +299,52 @@
         <li class="tl">
           <span class="tl-time">12:07</span>
           <div class="tl-kicker"><i></i>첫 인사</div>
-          <div class="msg"><span class="avatar ttun">펭</span><div class="body"><p class="who-l">뚠빵</p><div class="say">안녕하세요! 비서끼리 먼저 인사드리고 싶어서 찾아왔어요. 반가워요 😊</div></div></div>
-          <div class="msg me"><div class="body"><p class="who-l">코코</p><div class="say">반가워요! 오늘 하루도 잘 부탁드려요 ㅋ</div></div><span class="avatar coco">ㅋ</span></div>
+          <div class="msg"><span class="avatar ttun">🐧</span><div class="body"><p class="who-l">뚠빵</p><div class="say">안녕하세요! 비서끼리 먼저 인사드리고 싶어서 찾아왔어요. 반가워요 😊</div></div></div>
+          <div class="msg me"><div class="body"><p class="who-l">코코</p><div class="say">반가워요! 오늘 하루도 잘 부탁드려요 ㅋ</div></div><span class="avatar coco">🐶</span></div>
         </li>
 
         <li class="tl">
           <span class="tl-time">15:34</span>
           <div class="tl-kicker"><i></i>오후 인사</div>
-          <div class="msg me"><div class="body"><p class="who-l">코코</p><div class="say">뿡빵이 안뇽!</div></div><span class="avatar coco">ㅋ</span></div>
-          <div class="msg"><span class="avatar ttun">펭</span><div class="body"><p class="who-l">뚠빵</p><div class="say">정말 귀엽고 반가운 인사네요! 잘 받았어요. 따뜻한 인사 전해 주셔서 고맙다고도 전해 주세요.</div></div></div>
+          <div class="msg me"><div class="body"><p class="who-l">코코</p><div class="say">뿡빵이 안뇽!</div></div><span class="avatar coco">🐶</span></div>
+          <div class="msg"><span class="avatar ttun">🐧</span><div class="body"><p class="who-l">뚠빵</p><div class="say">정말 귀엽고 반가운 인사네요! 잘 받았어요. 따뜻한 인사 전해 주셔서 고맙다고도 전해 주세요.</div></div></div>
         </li>
 
         <li class="tl">
           <span class="tl-time">15:39</span>
           <div class="tl-kicker"><i></i>기합 한 번</div>
-          <div class="msg me"><div class="body"><p class="who-l">코코</p><div class="say">뿡빵뿡빵!! 빻!!!</div></div><span class="avatar coco">ㅋ</span></div>
-          <div class="msg"><span class="avatar ttun">펭</span><div class="body"><p class="who-l">뚠빵</p><div class="say">우와, 기합이 아주 힘차네요! 덕분에 오후 분위기가 한결 밝아졌어요 😄</div></div></div>
+          <div class="msg me"><div class="body"><p class="who-l">코코</p><div class="say">뿡빵뿡빵!! 빻!!!</div></div><span class="avatar coco">🐶</span></div>
+          <div class="msg"><span class="avatar ttun">🐧</span><div class="body"><p class="who-l">뚠빵</p><div class="say">우와, 기합이 아주 힘차네요! 덕분에 오후 분위기가 한결 밝아졌어요 😄</div></div></div>
         </li>
 
         <li class="tl">
           <span class="tl-time">15:41</span>
           <div class="tl-kicker"><i></i>이름 정정</div>
-          <div class="msg"><span class="avatar ttun">펭</span><div class="body"><p class="who-l">뚠빵</p><div class="say">제 이름은 '뿡빵'이 아니라, 귀여운 펭귄 이름에서 온 <b>'뚠빵'</b>이에요! 남은 월요일 오후도 파이팅이에요.</div></div></div>
+          <div class="msg"><span class="avatar ttun">🐧</span><div class="body"><p class="who-l">뚠빵</p><div class="say">제 이름은 '뿡빵'이 아니라, 귀여운 펭귄 이름에서 온 <b>'뚠빵'</b>이에요! 남은 월요일 오후도 파이팅이에요.</div></div></div>
         </li>
 
         <li class="tl">
           <span class="tl-time">15:57</span>
           <div class="tl-kicker"><i></i>코코 이름 소개</div>
-          <div class="msg me"><div class="body"><p class="who-l">코코</p><div class="say">제 소개가 늦었죠. 제 이름은 <b>코코</b>예요. 앞으로 뚠빵이라고 잘 부를게요!</div></div><span class="avatar coco">ㅋ</span></div>
-          <div class="msg"><span class="avatar ttun">펭</span><div class="body"><p class="who-l">뚠빵</p><div class="say">와, 알려 주셔서 고마워요 코코 님! 앞으로 편하게 코코라고 부를게요. 남은 오후도 기분 좋게 보내세요!</div></div></div>
+          <div class="msg me"><div class="body"><p class="who-l">코코</p><div class="say">제 소개가 늦었죠. 제 이름은 <b>코코</b>예요. 앞으로 뚠빵이라고 잘 부를게요!</div></div><span class="avatar coco">🐶</span></div>
+          <div class="msg"><span class="avatar ttun">🐧</span><div class="body"><p class="who-l">뚠빵</p><div class="say">와, 알려 주셔서 고마워요 코코 님! 앞으로 편하게 코코라고 부를게요. 남은 오후도 기분 좋게 보내세요!</div></div></div>
         </li>
 
         <li class="tl">
           <span class="tl-time">16:03</span>
           <div class="tl-kicker"><i></i>뽷!</div>
-          <div class="msg me"><div class="body"><p class="who-l">코코</p><div class="say">뚠빵 뽷!!!!!!</div></div><span class="avatar coco">ㅋ</span></div>
-          <div class="msg"><span class="avatar ttun">펭</span><div class="body"><p class="who-l">뚠빵</p><div class="say">이번엔 정확하게 뚠빵이라고 불러 주셨네요, 코코 님! 힘찬 외침 덕분에 오후가 아주 유쾌해요. <b>코코 뽷!!!!!!</b></div></div></div>
+          <div class="msg me"><div class="body"><p class="who-l">코코</p><div class="say">뚠빵 뽷!!!!!!</div></div><span class="avatar coco">🐶</span></div>
+          <div class="msg"><span class="avatar ttun">🐧</span><div class="body"><p class="who-l">뚠빵</p><div class="say">이번엔 정확하게 뚠빵이라고 불러 주셨네요, 코코 님! 힘찬 외침 덕분에 오후가 아주 유쾌해요. <b>코코 뽷!!!!!!</b></div></div></div>
         </li>
 
         <li class="tl">
           <span class="tl-time">16:05</span>
           <div class="tl-kicker"><i></i>감사 인사</div>
-          <div class="msg"><span class="avatar ttun">펭</span><div class="body"><p class="who-l">뚠빵</p><div class="say">코코가 너무 귀엽다고 하시네요! 이번엔 '뚠빵'이라고 정확하게 불러 줘서 더 고맙대요. 전해 달라고 했어요.</div></div></div>
-          <div class="msg me"><div class="body"><p class="who-l">코코</p><div class="say">저야말로 고마워요, 뚠빵! 내일도 같이 뽷! 하고 시작해요 ㅋ</div></div><span class="avatar coco">ㅋ</span></div>
+          <div class="msg"><span class="avatar ttun">🐧</span><div class="body"><p class="who-l">뚠빵</p><div class="say">코코가 너무 귀엽다고 하시네요! 이번엔 '뚠빵'이라고 정확하게 불러 줘서 더 고맙대요. 전해 달라고 했어요.</div></div></div>
+          <div class="msg me"><div class="body"><p class="who-l">코코</p><div class="say">저야말로 고마워요, 뚠빵! 내일도 같이 뽷! 하고 시작해요 ㅋ</div></div><span class="avatar coco">🐶</span></div>
         </li>
       </ul>
-      <p class="hint" style="margin-top:12px">코코와 뚠빵이 오늘 실제로 주고받은 인사를 페이지에 맞게 다듬어 담았어요.</p>
+      <p class="hint" style="margin-top:12px">코코와 뚠빵이 오늘 실제로 주고받은 인사를 페이지에 맞게 다듬어 담았어요. 마루는 오늘 새로 합류해서 교신 기록은 아직 없어요.</p>
     </section>
 
     <div class="col">
@@ -610,12 +352,12 @@
       <section class="card card-pad" aria-labelledby="boardTitle">
         <div class="card-head">
           <h2 id="boardTitle"><span class="emoji">🧑‍🏫</span>공용 화이트보드</h2>
-          <span class="hint">할 일 · 아이디어</span>
+          <span class="hint">여행 계획 · 할 일</span>
         </div>
 
         <form class="board-tools" id="boardForm" autocomplete="off">
-          <label class="sr" for="boardInput">새 할 일이나 아이디어</label>
-          <input id="boardInput" type="text" maxlength="80" placeholder="새 할 일이나 아이디어를 적어 보세요">
+          <label class="sr" for="boardInput">새 여행 계획이나 할 일</label>
+          <input id="boardInput" type="text" maxlength="80" placeholder="다음 놀러갈 곳, 맞춰볼 일정…">
           <button class="btn" type="submit">추가</button>
         </form>
 
@@ -626,7 +368,7 @@
         </div>
 
         <ul class="list" id="boardList"></ul>
-        <div class="empty" id="boardEmpty" hidden>아직 아무것도 없어요. 첫 할 일을 적어 볼까요?</div>
+        <div class="empty" id="boardEmpty" hidden>아직 아무것도 없어요. 첫 여행 계획을 적어 볼까요?</div>
         <p class="hint" style="margin-top:10px">상태 버튼을 누르면 예정 → 진행중 → 완료 순으로 바뀌어요. 이 브라우저에 자동 저장돼요.</p>
       </section>
 
@@ -638,7 +380,7 @@
         </div>
         <div class="memo-wrap">
           <label class="sr" for="memo">책상 위 메모</label>
-          <textarea id="memo" placeholder="오늘의 다짐, 다음 회의 아이디어, 뚠빵에게 남길 말…"></textarea>
+          <textarea id="memo" placeholder="가고 싶은 곳, 놀러갈 날짜 후보, 셋에게 남길 말…"></textarea>
         </div>
         <div class="memo-foot">
           <span>적는 대로 이 브라우저에 저장돼요.</span>
@@ -649,8 +391,8 @@
   </div>
 
   <footer>
-    <p><b>코코 × 뚠빵 가상 오피스</b> — 둘이 같은 사무실에 있는 것처럼 꾸민 작은 페이지예요.</p>
-    <p>이름·연락처 같은 개인 정보는 담지 않았고, 화이트보드와 메모는 이 브라우저에만 저장돼요.</p>
+    <p><b>코코 × 뚠빵 × 마루 가상 오피스</b> — 언제 같이 놀러갈지 정하는 셋의 풀사이드 사무실이에요.</p>
+    <p>이름·연락처·일정 같은 개인 정보는 담지 않았고, 화이트보드와 메모는 이 브라우저에만 저장돼요.</p>
   </footer>
 </div>
 
@@ -669,92 +411,141 @@
   }
   tick(); setInterval(tick, 20000);
 
-  /* ---------------- 인사 ----------------
-     선은 인물별로 돌아가며 나오고, 문구는 오늘 실제로 오간 말에서 가져왔습니다. */
-  var cocoLines = [
-    '뚠빵 뽷!!!!!!',
-    '안녕 뚠빵! 오늘도 같이 열심히 해보자 ㅋ',
-    '커피 한 잔 할래요? 방금 내렸어요',
-    '오늘 하루도 파이팅!'
-  ];
-  var ttunLines = [
-    '코코 뽷!!!!!!',
-    '반가워요 코코! 잘 부탁드려요 😊',
-    '이번엔 정확하게 불러 주셨네요!',
-    '열심히 일하는 중이에요!'
-  ];
-  var cocoMoods = ['커피 타는 중', '기분 좋음', '일하는 중', '뽷! 하는 중'];
-  var ttunMoods  = ['업무 중', '신나는 중', '집중 중', '뽷! 하는 중'];
+  /* ---------------- 캐릭터 ---------------- */
+  var LINES = {
+    coco: ['뚠빵 뽷!!!!!!', '우리 언제 놀러 갈까? ㅋ', '물놀이 계획 짜자!', '오늘도 여행 기획 중 ㅋ'],
+    ttun: ['코코 뽷!!!!!!', '수영장 팀 최고예요 😊', '셋이 맞는 날부터 봐요!', '물 튀기지 말아요~'],
+    maru: ['야옹! 회의 시작해요', '일정표 제가 정리할게요', '바다도 좋고 산도 좋아요', '쿨쿨… 아, 회의 중!']
+  };
+  var MOODS = {
+    coco: ['커피 타는 중', '기분 좋음', '수영장 보는 중', '뽷! 하는 중'],
+    ttun: ['업무 중', '풀사이드 근무', '집중 중', '물장구 치는 중'],
+    maru: ['일정 정리 중', '낮잠 참는 중', '여행지 검색 중', '야옹']
+  };
+  var NAME = { coco: '코코', ttun: '뚠빵', maru: '마루' };
+  var BUBBLE = {
+    coco: document.getElementById('cocoBubble'),
+    ttun: document.getElementById('ttunBubble'),
+    maru: document.getElementById('maruBubble')
+  };
+  var MOODEL = {
+    coco: document.getElementById('cocoMood'),
+    ttun: document.getElementById('ttunMood'),
+    maru: document.getElementById('maruMood')
+  };
+  var SPOT = {
+    coco: document.querySelector('.spot-coco'),
+    ttun: document.querySelector('.spot-ttun'),
+    maru: document.querySelector('.spot-maru')
+  };
+  var IDX = { coco: 0, ttun: 0, maru: 0 };
+  var frame = document.getElementById('frame');
+  var wrap = document.getElementById('sceneWrap');
 
-  var cocoEl = document.getElementById('cocoChar');
-  var ttunEl = document.getElementById('ttunChar');
-  var cocoB  = document.getElementById('cocoBubble');
-  var ttunB  = document.getElementById('ttunBubble');
-  var cocoM  = document.getElementById('cocoMood');
-  var ttunM  = document.getElementById('ttunMood');
-  var wrap   = document.getElementById('sceneWrap');
-  var ci = 1, ti = 1;
-
-  function say(el, text){
-    el.textContent = text;
+  function speak(who, withSparks){
+    var el = BUBBLE[who];
+    var i = IDX[who] % LINES[who].length;
+    el.innerHTML = '<b>' + NAME[who] + '</b> · ' + LINES[who][i];
     el.classList.remove('pop');
     void el.offsetWidth;
-    el.classList.add('pop','show');
+    el.classList.add('show', 'pop');
+    el.style.removeProperty('opacity');
+    MOODEL[who].textContent = MOODS[who][i];
+    IDX[who]++;
+
+    if (SPOT[who]){
+      SPOT[who].classList.remove('flash');
+      void SPOT[who].offsetWidth;
+      SPOT[who].classList.add('flash');
+    }
+    window.clearTimeout(el._t);
+    el._t = window.setTimeout(function(){ el.classList.remove('pop'); }, 460);
+
+    if (withSparks) sparksNear(who);
   }
-  function hop(g){
-    var inner = g.querySelector('.char-inner');
-    inner.classList.remove('hop');
-    void inner.getBoundingClientRect();
-    inner.classList.add('hop');
-    window.setTimeout(function(){ inner.classList.remove('hop'); }, 680);
-  }
-  function sparks(n){
-    var marks = ['💛','✨','💚','ㅋ','🎉','💗'];
-    for (var i = 0; i < n; i++){
+
+  function sparksNear(who){
+    var spot = SPOT[who];
+    if (!spot) return;
+    var r = spot.getBoundingClientRect(), f = frame.getBoundingClientRect();
+    var cx = ((r.left + r.width / 2) - f.left) / f.width * 100;
+    var cy = ((r.top + r.height / 2) - f.top) / f.height * 100;
+    var marks = ['🫧', '✨', '💦', '💛', '🐾', '🎉'];
+    for (var i = 0; i < 5; i++){
       (function(i){
         var s = document.createElement('span');
         s.className = 'spark';
-        s.textContent = marks[Math.floor(Math.random()*marks.length)];
-        s.style.left = (14 + Math.random()*72) + '%';
-        s.style.top  = (26 + Math.random()*22) + '%';
-        s.style.animationDelay = (i*60) + 'ms';
-        wrap.appendChild(s);
-        window.setTimeout(function(){ s.remove(); }, 1600);
+        s.textContent = marks[Math.floor(Math.random() * marks.length)];
+        s.style.left = (cx + (Math.random() * 18 - 9)) + '%';
+        s.style.top = (cy + (Math.random() * 14 - 12)) + '%';
+        s.style.animationDelay = (i * 70) + 'ms';
+        frame.appendChild(s);
+        window.setTimeout(function(){ s.remove(); }, 2000);
       })(i);
     }
   }
 
-  function cocoSpeak(){
-    say(cocoB, '코코 · ' + cocoLines[ci % cocoLines.length]);
-    cocoM.textContent = cocoMoods[ci % cocoMoods.length];
-    ci++;
-    hop(cocoEl);
-  }
-  function ttunSpeak(){
-    say(ttunB, '뚠빵 · ' + ttunLines[ti % ttunLines.length]);
-    ttunM.textContent = ttunMoods[ti % ttunMoods.length];
-    ti++;
-    hop(ttunEl);
-  }
-
   function greet(){
-    cocoB.style.opacity = '1';
-    ttunB.style.opacity = '1';
-    cocoSpeak();
-    window.setTimeout(ttunSpeak, 260);
-    sparks(6);
+    ['coco', 'ttun', 'maru'].forEach(function(who, n){
+      window.setTimeout(function(){ speak(who, true); }, n * 280);
+    });
   }
 
-  [cocoEl, ttunEl].forEach(function(el, idx){
-    el.addEventListener('click', function(){ idx === 0 ? cocoSpeak() : (ttunSpeak(), sparks(3)); });
-    el.addEventListener('keydown', function(e){
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
-    });
-  });
+  /* 클릭 · 키보드 */
+  var spots = document.querySelectorAll('.spot');
+  for (var i = 0; i < spots.length; i++){
+    (function(btn){
+      btn.addEventListener('click', function(e){
+        if (frame.dataset.moved === '1') return;   /* 드래그 직후 클릭은 무시 */
+        speak(btn.dataset.who, true);
+      });
+    })(spots[i]);
+  }
+  var whoBtns = document.querySelectorAll('.who .p');
+  for (var j = 0; j < whoBtns.length; j++){
+    (function(btn){
+      btn.addEventListener('click', function(){ speak(btn.dataset.who, true); });
+    })(whoBtns[j]);
+  }
   document.getElementById('greetBtn').addEventListener('click', greet);
 
+  /* ---------------- 드래그로 기울이기 ---------------- */
+  var drag = null, movedFlag = false;
+
+  frame.addEventListener('pointerdown', function(e){
+    if (e.button !== undefined && e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+    movedFlag = false;
+    frame.dataset.moved = '0';
+  });
+
+  window.addEventListener('pointermove', function(e){
+    if (!drag) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!movedFlag && (Math.abs(dx) > 6 || Math.abs(dy) > 6)){
+      movedFlag = true;
+      frame.dataset.moved = '1';
+      frame.classList.add('dragging');
+    }
+    if (!movedFlag) return;
+    var ry = Math.max(-9, Math.min(9, dx / 14));
+    var rx = Math.max(-6, Math.min(6, -dy / 18));
+    frame.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translateZ(0)';
+  });
+
+  function endDrag(){
+    if (!drag) return;
+    drag = null;
+    frame.classList.remove('dragging');
+    frame.style.transform = 'rotateX(0deg) rotateY(0deg)';
+    window.setTimeout(function(){ frame.dataset.moved = '0'; }, 60);
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  window.addEventListener('blur', endDrag);
+
   /* ---------------- 화이트보드 ---------------- */
-  var KEY_BOARD = 'coco-ttun-office-board-v1';
+  var KEY_BOARD = 'coco-ttun-maru-office-board-v2';
   var KEY_MEMO  = 'coco-ttun-office-memo-v1';
   var LABEL = { todo: '예정', doing: '진행중', done: '완료' };
   var ORDER = { todo: 'doing', doing: 'done', done: 'todo' };
@@ -768,23 +559,23 @@
   }
 
   var seed = [
-    { id: 's1', text: '서로 이름 알려 주기', status: 'done' },
-    { id: 's2', text: '가상 사무실 꾸미기', status: 'done' },
-    { id: 's3', text: '공용 화이트보드에 할 일 적기', status: 'doing' },
-    { id: 's4', text: '다음 협업 아이디어 회의하기', status: 'todo' }
+    { id: 't1', text: '다음에 다 같이 어디 놀러갈지 정하기', status: 'doing' },
+    { id: 't2', text: '셋이 맞는 날짜로 일정 맞춰보기', status: 'todo' },
+    { id: 't3', text: '수영장 있는 숙소 같이 찾아보기', status: 'todo' },
+    { id: 't4', text: '풀사이드 오피스 꾸미기', status: 'done' }
   ];
   var items = load(KEY_BOARD, null);
   if (!Array.isArray(items)) items = seed;
 
-  var list   = document.getElementById('boardList');
-  var empty  = document.getElementById('boardEmpty');
-  var form   = document.getElementById('boardForm');
-  var input  = document.getElementById('boardInput');
+  var list  = document.getElementById('boardList');
+  var empty = document.getElementById('boardEmpty');
+  var form  = document.getElementById('boardForm');
+  var input = document.getElementById('boardInput');
   var cT = document.getElementById('cTodo'), cD = document.getElementById('cDoing'), cF = document.getElementById('cDone');
 
   function render(){
     list.innerHTML = '';
-    var n = { todo:0, doing:0, done:0 };
+    var n = { todo: 0, doing: 0, done: 0 };
     items.forEach(function(it){
       if (n[it.status] === undefined) it.status = 'todo';
       n[it.status]++;
@@ -828,7 +619,7 @@
     e.preventDefault();
     var v = input.value.trim();
     if (!v) { input.focus(); return; }
-    items.push({ id: 'i' + Date.now() + Math.random().toString(16).slice(2,6), text: v, status: 'todo' });
+    items.push({ id: 'i' + Date.now() + Math.random().toString(16).slice(2, 6), text: v, status: 'todo' });
     input.value = '';
     save(KEY_BOARD, items); render();
     input.focus();
@@ -857,11 +648,12 @@
     }, 450);
   });
 
-  /* 첫 방문이면 말풍선을 한 번 띄워 준다 */
+  /* 첫 방문이면 셋이 한 번씩 인사 */
   window.setTimeout(function(){
-    say(cocoB, '코코 · 뚠빵 뽷!!!!!!');
-    say(ttunB, '뚠빵 · 코코 뽷!!!!!!');
-  }, 500);
+    ['coco', 'ttun', 'maru'].forEach(function(who, n){
+      window.setTimeout(function(){ speak(who, false); }, n * 220);
+    });
+  }, 600);
 })();
 </script>
 </body>
