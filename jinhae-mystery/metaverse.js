@@ -460,7 +460,7 @@
       this._initView();
       const c = this.ctx;
       c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-      if (this.running) this._frame(0);
+      if (this.running && this.staticCanvas) this._draw(0);
     }
 
     /* ── 입력 ── */

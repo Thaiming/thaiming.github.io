@@ -182,7 +182,7 @@
   /* ───────── 스테이지 시트 ───────── */
   function stageById(id) { return STAGES.find((s) => s.id === id); }
 
-  function openStage(id) {
+  function openStage(id, opts) {
     const s = stageById(id);
     if (!s) return;
     const done = !!state.cleared[s.id];
@@ -324,12 +324,23 @@
         $('#foot-main').addEventListener('click', () => { closeSheet('#sheet-stage'); go('list'); });
       }
     } else {
-      foot.innerHTML = '<button class="btn pad" id="foot-main">정답을 찾으면 단서가 열립니다</button>';
-      $('#foot-main').disabled = true;
-      $('#foot-main').style.opacity = '.55';
+      foot.innerHTML = '<button class="btn pad" id="foot-main">현장 퍼즐 보기 ↓</button>';
+      $('#foot-main').addEventListener('click', () => {
+        const p = body.querySelector('#puzzle');
+        if (p) p.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const inp = body.querySelector('#answer-input');
+        if (inp) setTimeout(() => { try { inp.focus({ preventScroll: true }); } catch (e) {} }, 420);
+      });
     }
 
     openSheet('#sheet-stage');
+
+    if (opts && opts.focus === 'clue') {
+      setTimeout(() => {
+        const cl = body.querySelector('.clue');
+        if (cl) cl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 160);
+    }
   }
 
   function normalize(v) {
@@ -364,8 +375,8 @@
     save();
     if (mv) mv.setCleared(Object.keys(state.cleared));
     updateMapProgress();
-    if (first) setTimeout(() => openStage(s.id), 420);
-    else openStage(s.id);
+    if (first) setTimeout(() => openStage(s.id, { focus: 'clue' }), 420);
+    else openStage(s.id, { focus: 'clue' });
   }
 
   /* ───────── 정보 시트 ───────── */
