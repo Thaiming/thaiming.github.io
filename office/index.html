@@ -107,10 +107,10 @@
   .spot-ttun{left:50%;top:45.5%;width:12.5%;height:26%}
 
   /* bubbles */
-  .bubble{position:absolute;width:max-content;max-width:31%;padding:8px 12px;border-radius:16px;
-    background:rgba(255,253,247,.97);border:1px solid var(--aqua-line);
-    box-shadow:0 10px 22px rgba(110,140,140,.18);
-    font-size:clamp(9px,1.32vw,13px);font-weight:700;line-height:1.4;color:#4E4433;
+  .bubble{position:absolute;width:max-content;max-width:24%;padding:5px 9px;border-radius:12px;
+    background:rgba(255,253,247,.96);border:1px solid var(--aqua-line);
+    box-shadow:0 8px 18px rgba(110,140,140,.16);
+    font-size:clamp(8px,1.02vw,11.5px);font-weight:700;line-height:1.35;color:#4E4433;
     opacity:0;transform:translate(-50%,-100%) translateY(8px) scale(.94);
     transition:opacity .26s, transform .26s;pointer-events:none;z-index:4;text-align:center}
   .bubble.show{opacity:1;transform:translate(-50%,-100%) scale(1)}
@@ -128,8 +128,21 @@
   .spark{position:absolute;font-size:15px;pointer-events:none;animation:floatUp 1.3s ease-out forwards;z-index:5}
   @keyframes floatUp{0%{opacity:0;transform:translateY(0) scale(.6)}22%{opacity:1}100%{opacity:0;transform:translateY(-62px) scale(1.12)}}
 
+  /* ---------- 대사 영역 ---------- */
+  .say-bar{padding:13px 16px 4px;background:linear-gradient(180deg,#FFFDF8,#FFFCF5)}
+  .say-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .say-cell{display:flex;gap:8px;align-items:center;min-width:0;background:#FFFDF7;border:1px solid var(--line);
+    border-radius:14px;padding:8px 10px;transition:background .25s, border-color .25s}
+  .say-cell .avatar{flex:0 0 26px;width:26px;height:26px;border-radius:9px;font-size:13px}
+  .say-body{min-width:0;flex:1}
+  .say-name{font-size:10.5px;font-weight:800;color:var(--ink-faint);margin:0;letter-spacing:-.01em}
+  .say-text{font-size:12.5px;font-weight:700;color:#4E4433;margin:1px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .say-cell.act{background:#EFF9FA;border-color:var(--aqua-line)}
+  .say-cell.pop{animation:cellPop .42s cubic-bezier(.34,1.4,.5,1)}
+  @keyframes cellPop{0%{transform:scale(.97)}55%{transform:scale(1.015)}100%{transform:scale(1)}}
+
   .scene-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-    padding:13px 16px;background:linear-gradient(180deg,#FFFDF8,#FFFBF2);border-top:1px solid var(--line)}
+    padding:10px 16px 13px;background:linear-gradient(180deg,#FFFCF5,#FFFBF2);border-top:1px dashed var(--line)}
   .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-soft)}
   .who .p{display:inline-flex;align-items:center;gap:7px;font-weight:800;color:#5B5241;background:#FFF8EC;
     border:1px solid var(--line);border-radius:999px;padding:5px 11px 5px 6px;cursor:pointer;font-family:inherit;font-size:12.5px;
@@ -211,8 +224,14 @@
     .card-pad{padding:15px 14px 17px}
     .scene-wrap{padding:9px 9px 2px}
     .frame{border-radius:16px}
-    .bubble{padding:5px 8px;border-radius:11px;max-width:38%}
-    .bubble::after{width:10px;height:10px;bottom:-5px;margin-left:-5px}
+    .bubble{padding:3px 6px;border-radius:9px;max-width:34%;font-size:8.5px}
+    .bubble::after{width:8px;height:8px;bottom:-4px;margin-left:-4px}
+    .say-bar{padding:10px 11px 2px}
+    .say-grid{grid-template-columns:1fr;gap:6px}
+    .say-cell{padding:6px 9px;border-radius:12px}
+    .say-cell .avatar{flex:0 0 21px;width:21px;height:21px;font-size:11px;border-radius:8px}
+    .say-name{font-size:9.5px}
+    .say-text{font-size:11.5px}
     .badge{padding:3px 7px}
     .scene-bar{padding:11px 11px}
     .tl{padding-left:52px}
@@ -272,6 +291,14 @@
         <button class="spot spot-ttun" type="button" data-who="ttun" aria-label="뚠빵에게 인사하기"><span class="ping"></span></button>
       </div>
       <p class="scene-hint">🌊 장면을 좌우로 드래그하면 살짝 기울어요 · 캐릭터를 눌러도 인사해요</p>
+    </div>
+
+    <div class="say-bar">
+      <div class="say-grid">
+        <div class="say-cell" id="sayCoco"><span class="avatar coco">🐶</span><div class="say-body"><p class="say-name">코코</p><p class="say-text">뚠빵 뽷!!!!!!</p></div></div>
+        <div class="say-cell" id="sayTtun"><span class="avatar ttun">🐧</span><div class="say-body"><p class="say-name">뚠빵</p><p class="say-text">코코 뽷!!!!!!</p></div></div>
+        <div class="say-cell" id="sayMaru"><span class="avatar maru">🐱</span><div class="say-body"><p class="say-name">마루</p><p class="say-text">야옹! 회의 시작해요</p></div></div>
+      </div>
     </div>
 
     <div class="scene-bar">
@@ -438,18 +465,44 @@
     ttun: document.querySelector('.spot-ttun'),
     maru: document.querySelector('.spot-maru')
   };
-  var IDX = { coco: 0, ttun: 0, maru: 0 };
+  var IDX = { coco: 1, ttun: 1, maru: 1 };
+  var SAY = {
+    coco: document.querySelector('#sayCoco .say-text'),
+    ttun: document.querySelector('#sayTtun .say-text'),
+    maru: document.querySelector('#sayMaru .say-text')
+  };
+  var SAYCELL = {
+    coco: document.getElementById('sayCoco'),
+    ttun: document.getElementById('sayTtun'),
+    maru: document.getElementById('sayMaru')
+  };
   var frame = document.getElementById('frame');
   var wrap = document.getElementById('sceneWrap');
 
   function speak(who, withSparks){
     var el = BUBBLE[who];
     var i = IDX[who] % LINES[who].length;
-    el.innerHTML = '<b>' + NAME[who] + '</b> · ' + LINES[who][i];
+    var line = LINES[who][i];
+
+    /* 이미지 위 말풍선은 잠깐만, 작게 */
+    el.textContent = line;
     el.classList.remove('pop');
     void el.offsetWidth;
     el.classList.add('show', 'pop');
-    el.style.removeProperty('opacity');
+    window.clearTimeout(el._t);
+    el._t = window.setTimeout(function(){
+      el.classList.remove('show', 'pop');
+    }, 2600);
+
+    /* 아래 대사 영역 */
+    SAY[who].textContent = line;
+    var cell = SAYCELL[who];
+    cell.classList.remove('pop');
+    void cell.offsetWidth;
+    cell.classList.add('pop', 'act');
+    window.clearTimeout(cell._t);
+    cell._t = window.setTimeout(function(){ cell.classList.remove('pop'); }, 460);
+
     MOODEL[who].textContent = MOODS[who][i];
     IDX[who]++;
 
@@ -458,9 +511,6 @@
       void SPOT[who].offsetWidth;
       SPOT[who].classList.add('flash');
     }
-    window.clearTimeout(el._t);
-    el._t = window.setTimeout(function(){ el.classList.remove('pop'); }, 460);
-
     if (withSparks) sparksNear(who);
   }
 
@@ -648,12 +698,7 @@
     }, 450);
   });
 
-  /* 첫 방문이면 셋이 한 번씩 인사 */
-  window.setTimeout(function(){
-    ['coco', 'ttun', 'maru'].forEach(function(who, n){
-      window.setTimeout(function(){ speak(who, false); }, n * 220);
-    });
-  }, 600);
+  /* 기본 상태에서는 이미지 위에 말풍선을 띄우지 않는다 */
 })();
 </script>
 </body>
