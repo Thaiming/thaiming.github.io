@@ -9,7 +9,7 @@
   const WARP_P = 0.8;
   const ORIGIN = { lat: 35.149357, lng: 128.659597 }; // 중원로터리
   const SPEED = 34;          // px/s
-  const NEAR_M = 24;         // 상호작용 거리(m)
+  const NEAR_PX = 62;        // 상호작용 거리(화면 px)
   const DPR_STATIC = 1.6;
 
   function project(lat, lng) {
@@ -645,11 +645,10 @@
       this.cam.x += (p.x - this.cam.x) * k2;
       this.cam.y += (p.y - this.cam.y) * k2;
 
-      /* 가까운 스팟 */
-      let near = null, best = NEAR_M;
-      const pm = unwarp(p.x, p.y);
+      /* 가까운 스팟 (화면에서 가까운 순) */
+      let near = null, best = NEAR_PX;
       for (const s of this.spots) {
-        const d = Math.hypot(s.east - pm.east, s.north - pm.north);
+        const d = Math.hypot(s.x - p.x, s.y - p.y);
         if (d < best) { best = d; near = s; }
       }
       if ((near && (!this.near || near.id !== this.near.id)) || (!near && this.near)) {
