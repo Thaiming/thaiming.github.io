@@ -3,17 +3,28 @@
 (function () {
   'use strict';
 
-  const S = 1.18;            // 1m 당 화면 픽셀
+  const S = 1.18;            // 1m 당 화면 픽셀 (기준값)
   const SQ = 0.72;           // 세로 눌림(비스듬한 시점)
+  const WARP_K = 3.35;       // 거리 압축 계수 — 도심은 넓게, 외곽은 가깝게
+  const WARP_P = 0.8;
   const ORIGIN = { lat: 35.149357, lng: 128.659597 }; // 중원로터리
-  const SPEED = 32;          // px/s
-  const NEAR_M = 22;         // 상호작용 거리(m)
+  const SPEED = 34;          // px/s
+  const NEAR_M = 24;         // 상호작용 거리(m)
   const DPR_STATIC = 1.6;
 
   function project(lat, lng) {
     const east = (lng - ORIGIN.lng) * 90600;
     const north = (ORIGIN.lat - lat) * 111000;
-    return { x: east * S, y: -north * S * SQ };
+    return {
+      x: Math.sign(east) * Math.pow(Math.abs(east), WARP_P) * WARP_K,
+      y: -Math.sign(north) * Math.pow(Math.abs(north), WARP_P) * WARP_K * SQ,
+      east, north
+    };
+  }
+  function unwarp(px, py) {
+    const east = Math.sign(px) * Math.pow(Math.abs(px) / WARP_K, 1 / WARP_P);
+    const north = -Math.sign(py) * Math.pow(Math.abs(py) / (WARP_K * SQ), 1 / WARP_P);
+    return { east, north };
   }
 
   /* 결정적 난수 (매번 같은 마을이 그려지도록) */
@@ -100,7 +111,6 @@
         const p = project(s.lat, s.lng);
         return Object.assign({}, s, p);
       });
-
       let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
       this.spots.forEach((s) => {
         minX = Math.min(minX, s.x); maxX = Math.max(maxX, s.x);
@@ -266,7 +276,7 @@
       switch (s.id) {
         case 'station': {
           // 진해역 : 긴 박공지붕 역사
-          const w = 96, h = 30;
+          const w = 84, h = 26;
           cube(g, x - w / 2, y, w, h, 10, { front: '#efe0c8', side: '#c9b499', top: '#f7ecdb' });
           // 지붕
           g.fillStyle = '#8d5a52';
@@ -287,7 +297,7 @@
           break;
         }
         case 'post': {
-          const w = 50, h = 34;
+          const w = 42, h = 30;
           cube(g, x - w / 2, y, w, h, 8, { front: '#f4e6cf', side: '#cfbda0', top: '#fbf1e0' });
           // 지붕(히프)
           g.fillStyle = '#9c5248';
@@ -310,7 +320,7 @@
           break;
         }
         case 'heukbaek': {
-          const w = 42, h = 44;
+          const w = 34, h = 38;
           cube(g, x - w / 2, y, w, h, 7, { front: '#e9dcc6', side: '#bfae95', top: '#f3e8d6' });
           // 간판
           g.fillStyle = '#241d33';
@@ -329,7 +339,7 @@
         }
         case 'hexa': {
           // 육각집 : 3층 + 육각 뾰족 지붕
-          const tiers = [[40, 14], [34, 13], [28, 12]];
+          const tiers = [[32, 12], [27, 11], [22, 10]];
           let base = y;
           tiers.forEach(([w, h], i) => {
             cube(g, x - w / 2, base, w, h, 5, {
@@ -341,7 +351,7 @@
             base -= h;
           });
           // 육각 지붕
-          const r = 26;
+          const r = 21;
           g.beginPath();
           for (let i = 0; i < 6; i++) {
             const a = Math.PI / 6 + (i * Math.PI) / 3;
@@ -385,7 +395,7 @@
           break;
         }
         case 'history': {
-          const w = 54, h = 24;
+          const w = 44, h = 20;
           cube(g, x - w / 2, y, w, h, 7, { front: '#efe2cb', side: '#c5b49c', top: '#f7eddb' });
           g.fillStyle = '#4a3d3a';
           g.beginPath();
@@ -399,7 +409,7 @@
           break;
         }
         case 'wonhaeru': {
-          const w = 44, h = 28;
+          const w = 36, h = 24;
           cube(g, x - w / 2, y, w, h, 6, { front: '#8f3f3c', side: '#6d2f2d', top: '#a94e46' });
           g.fillStyle = '#2f4a3e';
           g.fillRect(x - w / 2 + 2, y - h + 4, w - 4, 6);
@@ -587,7 +597,7 @@
     }
 
     _meters(a, b) {
-      return Math.hypot((a.x - b.x) / S, (a.y - b.y) / (S * SQ));
+      return Math.hypot(a.east - b.east, a.north - b.north);
     }
 
     _update(dt) {
@@ -636,8 +646,9 @@
 
       /* 가까운 스팟 */
       let near = null, best = NEAR_M;
+      const pm = unwarp(p.x, p.y);
       for (const s of this.spots) {
-        const d = this._meters(p, s);
+        const d = Math.hypot(s.east - pm.east, s.north - pm.north);
         if (d < best) { best = d; near = s; }
       }
       if ((near && (!this.near || near.id !== this.near.id)) || (!near && this.near)) {
@@ -699,14 +710,19 @@
       const lift = Math.abs(Math.sin(this.walkPhase)) * 1.6;
 
       c.save();
+      const halo = c.createRadialGradient(sx, sy - 26, 2, sx, sy - 26, 46);
+      halo.addColorStop(0, 'rgba(255,214,232,.28)');
+      halo.addColorStop(1, 'rgba(255,214,232,0)');
+      c.fillStyle = halo;
+      c.beginPath(); c.arc(sx, sy - 26, 46, 0, Math.PI * 2); c.fill();
       c.fillStyle = 'rgba(6,4,12,.42)';
-      c.beginPath(); c.ellipse(sx, sy + 2, 13, 4.6, 0, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.ellipse(sx, sy + 2, 14, 4.8, 0, 0, Math.PI * 2); c.fill();
 
       c.translate(sx, sy - lift);
       if (this.facing < 0) c.scale(-1, 1);
       c.rotate(Math.sin(this.walkPhase) * 0.02);
       if (this.imgOk) {
-        const hh = 78;
+        const hh = 88;
         const ww = hh * (this.img.width / this.img.height);
         c.drawImage(this.img, -ww / 2, -hh + bob, ww, hh);
       } else {
@@ -756,7 +772,7 @@
         const tw = c.measureText(name).width;
         const bw = tw + (done ? 24 : 16);
         const bh = 19;
-        const bx = sx - bw / 2, by = sy - yOff - bh;
+        const bx = sx - bw / 2 + this._labelShift(s), by = sy - yOff - bh;
 
         c.fillStyle = isNear ? 'rgba(251,244,232,.96)' : 'rgba(16,12,28,.72)';
         this._roundRect(c, bx, by, bw, bh, 9);
@@ -766,11 +782,12 @@
         c.stroke();
 
         c.fillStyle = isNear ? '#241c33' : (isStage ? '#ffd9e7' : '#c9bde0');
-        c.fillText(name, sx - (done ? 7 : 0), by + 13.4);
+        const tx = sx + this._labelShift(s);
+        c.fillText(name, tx - (done ? 7 : 0), by + 13.4);
         if (done) {
           c.fillStyle = '#df6f99';
           c.font = '700 10px sans-serif';
-          c.fillText('✿', sx + tw / 2 + 3, by + 13);
+          c.fillText('✿', tx + tw / 2 + 3, by + 13);
         }
         if (isStage && !done) {
           c.fillStyle = 'rgba(232,200,138,.9)';
@@ -781,16 +798,27 @@
 
     _labelOffset(s) {
       switch (s.id) {
-        case 'jehwang': return 92;
-        case 'station': return 62;
-        case 'hexa': return 66;
-        case 'heukbaek': return 56;
-        case 'post': return 52;
-        case 'history': return 40;
-        case 'wonhaeru': return 40;
-        case 'namwon': return 30;
-        case 'bukwon': return 38;
-        default: return 34;
+        case 'jehwang': return 96;
+        case 'station': return 58;
+        case 'hexa': return 62;
+        case 'heukbaek': return 54;
+        case 'post': return 48;
+        case 'history': return 34;
+        case 'wonhaeru': return 34;
+        case 'namwon': return 28;
+        case 'bukwon': return 36;
+        default: return 32;
+      }
+    }
+
+    _labelShift(s) {
+      switch (s.id) {
+        case 'history': return -30;
+        case 'heukbaek': return 22;
+        case 'hexa': return -12;
+        case 'wonhaeru': return -6;
+        case 'post': return 10;
+        default: return 0;
       }
     }
 
