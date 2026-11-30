@@ -106,22 +106,7 @@
   .spot-maru{left:39.5%;top:29%;width:13%;height:27%}
   .spot-ttun{left:50%;top:45.5%;width:12.5%;height:26%}
 
-  /* bubbles */
-  .bubble{position:absolute;width:max-content;max-width:24%;padding:5px 9px;border-radius:12px;
-    background:rgba(255,253,247,.96);border:1px solid var(--aqua-line);
-    box-shadow:0 8px 18px rgba(110,140,140,.16);
-    font-size:clamp(8px,1.02vw,11.5px);font-weight:700;line-height:1.35;color:#4E4433;
-    opacity:0;transform:translate(-50%,-100%) translateY(8px) scale(.94);
-    transition:opacity .26s, transform .26s;pointer-events:none;z-index:4;text-align:center}
-  .bubble.show{opacity:1;transform:translate(-50%,-100%) scale(1)}
-  .bubble::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-7px;width:13px;height:13px;
-    background:inherit;border-right:1px solid var(--aqua-line);border-bottom:1px solid var(--aqua-line);transform:rotate(45deg)}
-  .bubble b{color:var(--aqua-deep)}
-  .b-coco{left:21.5%;top:40.5%}
-  .b-maru{left:44.5%;top:31.5%}
-  .b-ttun{left:58%;top:47.5%}
-  .bubble.pop{animation:pop .42s cubic-bezier(.34,1.5,.5,1)}
-  @keyframes pop{0%{transform:translate(-50%,-100%) scale(.8)}62%{transform:translate(-50%,-100%) scale(1.06)}100%{transform:translate(-50%,-100%) scale(1)}}
+  /* 캐릭터 주변 반짝임만 사용 (이미지 위 말풍선 없음) */
 
   .scene-hint{max-width:980px;margin:8px auto 4px;text-align:center;font-size:11.5px;color:#9AAAA4}
 
@@ -224,8 +209,6 @@
     .card-pad{padding:15px 14px 17px}
     .scene-wrap{padding:9px 9px 2px}
     .frame{border-radius:16px}
-    .bubble{padding:3px 6px;border-radius:9px;max-width:34%;font-size:8.5px}
-    .bubble::after{width:8px;height:8px;bottom:-4px;margin-left:-4px}
     .say-bar{padding:10px 11px 2px}
     .say-grid{grid-template-columns:1fr;gap:6px}
     .say-cell{padding:6px 9px;border-radius:12px}
@@ -281,16 +264,12 @@
         <span class="badge" aria-hidden="true">🌴 풀사이드 오피스</span>
 
         <!-- 말풍선 -->
-        <div class="bubble b-coco" id="cocoBubble" role="status"><b>코코</b> · 뚠빵 뽷!!!!!!</div>
-        <div class="bubble b-maru" id="maruBubble" role="status"><b>마루</b> · 야옹! 회의 시작해요</div>
-        <div class="bubble b-ttun" id="ttunBubble" role="status"><b>뚠빵</b> · 코코 뽷!!!!!!</div>
-
         <!-- 캐릭터 클릭 영역 -->
         <button class="spot spot-coco" type="button" data-who="coco" aria-label="코코에게 인사하기"><span class="ping"></span></button>
         <button class="spot spot-maru" type="button" data-who="maru" aria-label="마루에게 인사하기"><span class="ping"></span></button>
         <button class="spot spot-ttun" type="button" data-who="ttun" aria-label="뚠빵에게 인사하기"><span class="ping"></span></button>
       </div>
-      <p class="scene-hint">🌊 장면을 좌우로 드래그하면 살짝 기울어요 · 캐릭터를 눌러도 인사해요</p>
+      <p class="scene-hint">🌊 장면을 좌우로 드래그하면 살짝 기울어요 · 캐릭터를 누르면 아래에 한마디가 떠요</p>
     </div>
 
     <div class="say-bar">
@@ -450,11 +429,6 @@
     maru: ['일정 정리 중', '낮잠 참는 중', '여행지 검색 중', '야옹']
   };
   var NAME = { coco: '코코', ttun: '뚠빵', maru: '마루' };
-  var BUBBLE = {
-    coco: document.getElementById('cocoBubble'),
-    ttun: document.getElementById('ttunBubble'),
-    maru: document.getElementById('maruBubble')
-  };
   var MOODEL = {
     coco: document.getElementById('cocoMood'),
     ttun: document.getElementById('ttunMood'),
@@ -480,23 +454,13 @@
   var wrap = document.getElementById('sceneWrap');
 
   function speak(who, withSparks){
-    var el = BUBBLE[who];
     var i = IDX[who] % LINES[who].length;
     var line = LINES[who][i];
 
-    /* 이미지 위 말풍선은 잠깐만, 작게 */
-    el.textContent = line;
-    el.classList.remove('pop');
-    void el.offsetWidth;
-    el.classList.add('show', 'pop');
-    window.clearTimeout(el._t);
-    el._t = window.setTimeout(function(){
-      el.classList.remove('show', 'pop');
-    }, 2600);
-
-    /* 아래 대사 영역 */
+    /* 이미지 위에는 말풍선을 띄우지 않고, 아래 대사 영역에만 표시 */
     SAY[who].textContent = line;
     var cell = SAYCELL[who];
+    ['coco', 'ttun', 'maru'].forEach(function(k){ if (k !== who) SAYCELL[k].classList.remove('act'); });
     cell.classList.remove('pop');
     void cell.offsetWidth;
     cell.classList.add('pop', 'act');
