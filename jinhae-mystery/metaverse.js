@@ -14,7 +14,7 @@
 
   function project(lat, lng) {
     const east = (lng - ORIGIN.lng) * 90600;
-    const north = (ORIGIN.lat - lat) * 111000;
+    const north = (lat - ORIGIN.lat) * 111000;   // +면 북쪽
     return {
       x: Math.sign(east) * Math.pow(Math.abs(east), WARP_P) * WARP_K,
       y: -Math.sign(north) * Math.pow(Math.abs(north), WARP_P) * WARP_K * SQ,
@@ -26,6 +26,7 @@
     const north = -Math.sign(py) * Math.pow(Math.abs(py) / (WARP_K * SQ), 1 / WARP_P);
     return { east, north };
   }
+
 
   /* 결정적 난수 (매번 같은 마을이 그려지도록) */
   function mulberry(seed) {
