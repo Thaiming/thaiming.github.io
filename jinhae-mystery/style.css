@@ -225,7 +225,7 @@ img{display:block; max-width:100%}
   flex:0 0 auto; font-size:12px; font-weight:700; color:#2a1330; padding:8px 13px; border-radius:99px;
   background:linear-gradient(120deg,#ffd7e6,#f6abc6);
 }
-@media (hover:hover) and (pointer:fine){
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
   .joystick{display:none}
   .keyhint{font-size:11px;color:#a99fc0}
 }
