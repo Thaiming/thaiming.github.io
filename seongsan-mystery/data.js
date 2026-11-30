@@ -147,7 +147,7 @@ JM.SPOTS = [
 JM.EXTRA_SPOTS = [
   {
     id: 'buddha', type: 'info', name: '성산패총 석조여래좌상', short: '석조여래좌상', art: 'buddha',
-    addr: '경남 창원시 성산구 성산패총로 137 (성산패총 경내)', lat: 35.209000, lng: 128.680000,
+    addr: '경남 창원시 성산구 성산패총로 137 (성산패총 경내)', lat: 35.208950, lng: 128.679350,
     kakao: null,
     naver: 'https://map.naver.com/p/search/' + encodeURIComponent('성산패총 석조여래좌상'),
     tag: '유형문화유산 제43호 · 높이 122cm',
@@ -231,7 +231,7 @@ JM.MAP = {
     { lat: 35.2048, lng: 128.6810, rx: 240, ry: 52 }
   ],
   parks: [
-    { lat: 35.2085, lng: 128.6794, rx: 200, ry: 160, trees: 28 },
+    { lat: 35.20865, lng: 128.67955, rx: 310, ry: 250, trees: 40 },
     { lat: 35.2112, lng: 128.6778, rx: 70, ry: 50, trees: 10 }
   ],
   roads: [
