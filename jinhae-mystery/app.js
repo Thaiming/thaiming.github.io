@@ -639,6 +639,7 @@
       onNear: (spot) => showPill(spot)
     });
     mv.setCleared(Object.keys(state.cleared));
+    window.__mv = mv;
 
     const pill = $('#spot-pill');
     pill.querySelector('.pill-btn').addEventListener('click', () => {
